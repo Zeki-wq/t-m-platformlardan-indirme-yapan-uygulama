@@ -9,11 +9,11 @@ import android.util.Log;
  */
 public class App extends Application {
 
-    public static final String TAG = "Indirici";
+    public static final String TAG = "Crow";
 
     @Override
     public void onCreate() {
         super.onCreate();
-        Log.i(TAG, "İndirici başlatıldı");
+        Log.i(TAG, "Crow Download Manager başlatıldı");
     }
 }

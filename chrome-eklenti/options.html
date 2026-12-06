@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Crow Download Manager Ayarları</title>
+<link rel="stylesheet" href="options.css">
+</head>
+<body>
+<main class="page">
+  <header>
+    <span class="logo" aria-hidden="true">
+      <img src="icons/icon48.png" alt="" width="42" height="42">
+    </span>
+    <div>
+      <h1>Crow Download Manager eklentisi</h1>
+      <p class="muted">Sağ tık menüsünün göndereceği uygulama adresini ayarla.</p>
+    </div>
+  </header>
+
+  <section class="card">
+    <label for="appUrl">Uygulama adresi</label>
+    <input id="appUrl" type="text" spellcheck="false" placeholder="http://127.0.0.1:8765">
+    <p class="hint">Masaüstü uygulaması varsayılan olarak <code>8765</code> portunu kullanır. Farklı bir portla başlattıysan buraya yaz.</p>
+
+    <div class="actions">
+      <button id="save" class="primary" type="button">Kaydet</button>
+      <button id="test" class="ghost" type="button">Bağlantıyı test et</button>
+    </div>
+    <p id="status" class="status" role="status"></p>
+  </section>
+
+  <section class="card">
+    <h2>Nasıl kullanılır?</h2>
+    <ol>
+      <li>Uygulamayı çalıştır.</li>
+      <li>Bir bağlantıya, videoya veya resme sağ tıkla.</li>
+      <li><b>Crow ile indir</b> seçeneğini seç.</li>
+      <li>Açılan yönetici panelinde adı, boyutu ve bağlantı sayısını kontrol edip indirmeyi başlat.</li>
+    </ol>
+  </section>
+
+  <footer>
+    <span class="muted">Crow Download Manager</span>
+  </footer>
+</main>
+<script src="options.js"></script>
+</body>
+</html>
+

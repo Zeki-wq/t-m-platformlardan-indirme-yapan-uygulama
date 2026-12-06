@@ -1,4 +1,12 @@
 {
   "cookies_from_browser": "",
-  "cookies_file": ""
+  "cookies_file": "",
+  "auto_clear_done": false,
+  "auto_categorize": false,
+  "auto_start_files": false,
+  "speed_limit_kbps": 0,
+  "max_concurrent": 2,
+  "on_queue_done": "none",
+  "download_dir": "",
+  "language": "tr"
 }

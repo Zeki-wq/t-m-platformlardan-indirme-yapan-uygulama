@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "Crow Download Manager",
+  "version": "0.4.0",
+  "description": "Tarayıcı indirmelerini ve sayfadaki video akışlarını (HLS, DASH, MP4) Crow Download Manager'a gönderir.",
+  "permissions": ["contextMenus", "cookies", "downloads", "storage", "tabs", "webRequest"],
+  "host_permissions": ["http://127.0.0.1/*", "http://localhost/*", "<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Crow Download Manager",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  }
+}

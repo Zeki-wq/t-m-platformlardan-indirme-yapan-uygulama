@@ -1,14 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="bg">#0E1015</color>
-    <color name="surface">#171A22</color>
-    <color name="surface_alt">#1E222C</color>
-    <color name="accent">#7C5CFF</color>
-    <color name="accent_dark">#5B3FE0</color>
-    <color name="accent_soft">#2A2350</color>
-    <color name="text">#F2F4F8</color>
-    <color name="text_dim">#9AA3B2</color>
-    <color name="success">#3DDC97</color>
-    <color name="danger">#FF5C7A</color>
+    <color name="bg">#0A0C10</color>
+    <color name="bg_soft">#0D1015</color>
+    <color name="surface">#12151C</color>
+    <color name="surface_alt">#171B24</color>
+    <color name="surface_high">#1D222D</color>
+    <color name="line">#232A37</color>
+    <color name="line_strong">#333B4C</color>
+    <color name="accent">#3B82F6</color>
+    <color name="accent_dark">#2F70E0</color>
+    <color name="accent_soft">#16233A</color>
+    <color name="text">#E9ECF3</color>
+    <color name="text_dim">#98A1B3</color>
+    <color name="text_faint">#6C768A</color>
+    <color name="success">#34D399</color>
+    <color name="danger">#F87171</color>
     <color name="white">#FFFFFF</color>
 </resources>

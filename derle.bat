@@ -1,6 +1,6 @@
-﻿@echo off
+@echo off
 chcp 65001 >nul
-title Indirici - EXE derleme
+title Crow Download Manager - EXE derleme
 cd /d "%~dp0"
 
 where python >nul 2>nul
@@ -19,10 +19,12 @@ if errorlevel 1 (
 )
 
 echo.
-echo Indirici.exe derleniyor... (birkac dakika surebilir)
-pyinstaller --noconfirm --clean --windowed --name Indirici ^
-    --icon "assets\indirici.ico" ^
+echo CrowDownloadManager.exe derleniyor... (birkac dakika surebilir)
+pyinstaller --noconfirm --clean --windowed --name CrowDownloadManager ^
+    --icon "assets\crow.ico" ^
     --add-data "static;static" ^
+    --add-data "chrome-eklenti;chrome-eklenti" ^
+    --add-data "assets\crow.ico;assets" ^
     --collect-all yt_dlp ^
     --collect-all imageio_ffmpeg ^
     --collect-all webview ^
@@ -38,7 +40,7 @@ if errorlevel 1 (
 )
 
 echo.
-echo Tamamlandi: dist\Indirici\Indirici.exe
+echo Tamamlandi: dist\CrowDownloadManager\CrowDownloadManager.exe
 
 set "ISCC=%LOCALAPPDATA%\Programs\Inno Setup 6\ISCC.exe"
 if not exist "%ISCC%" set "ISCC=%ProgramFiles(x86)%\Inno Setup 6\ISCC.exe"
@@ -51,7 +53,7 @@ if exist "%ISCC%" (
     if errorlevel 1 (
         echo Kurulum dosyasi olusturulamadi.
     ) else (
-        echo Kurulum hazir: kurulum\Indirici-Setup-1.2.0.exe
+        echo Kurulum hazir: kurulum\CrowDownloadManager-Setup-1.4.0.exe
     )
 ) else (
     echo.
@@ -60,3 +62,4 @@ if exist "%ISCC%" (
 )
 
 pause
+

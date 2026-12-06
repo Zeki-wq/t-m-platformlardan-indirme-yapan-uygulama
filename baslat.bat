@@ -1,6 +1,6 @@
 @echo off
 chcp 65001 >nul
-title Indirici
+title Crow Download Manager
 cd /d "%~dp0"
 
 where python >nul 2>nul
@@ -29,3 +29,4 @@ if errorlevel 1 (
 
 start "" pythonw "%~dp0desktop.py"
 exit /b 0
+

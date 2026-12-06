@@ -24,7 +24,7 @@
         <item name="cardBackgroundColor">@color/surface</item>
         <item name="cardCornerRadius">18dp</item>
         <item name="cardElevation">0dp</item>
-        <item name="strokeColor">@color/surface_alt</item>
+        <item name="strokeColor">@color/line</item>
         <item name="strokeWidth">1dp</item>
     </style>
 
@@ -34,6 +34,15 @@
         <item name="boxBackgroundColor">@color/surface_alt</item>
         <item name="hintTextColor">@color/text_dim</item>
         <item name="android:textColorHint">@color/text_dim</item>
+    </style>
+
+    <style name="CrowIconButton">
+        <item name="android:layout_width">40dp</item>
+        <item name="android:layout_height">40dp</item>
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+        <item name="android:padding">9dp</item>
+        <item name="android:tint">@color/text_dim</item>
+        <item name="android:scaleType">fitCenter</item>
     </style>
 
 </resources>

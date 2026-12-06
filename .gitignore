@@ -7,6 +7,8 @@ build/
 dist/
 *.spec
 *.log
+*.bak
+gecmis.json
 kurulum/
 apk/
 android-app/local.properties

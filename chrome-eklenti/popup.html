@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Crow Download Manager</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header class="head">
+  <span class="logo" aria-hidden="true">
+    <img src="icons/icon48.png" alt="" width="28" height="28">
+  </span>
+  <div>
+    <strong>Crow</strong>
+    <span class="muted">Download Manager</span>
+  </div>
+</header>
+
+<main>
+  <section id="detectedBox" class="detected" hidden>
+    <div class="detected-head">Yakalanan videolar (<span id="detectedCount">0</span>)</div>
+    <div id="detectedList" class="detected-list"></div>
+  </section>
+
+  <label for="url">Bağlantı</label>
+  <textarea id="url" rows="3" spellcheck="false" placeholder="https://ornek.com/dosya.zip"></textarea>
+
+  <button id="send" class="primary" type="button">İndirme yöneticisinde aç</button>
+
+  <label class="toggle"><input type="checkbox" id="autoIntercept"><span>Tarayıcı indirmelerini otomatik yakala</span></label>
+
+  <div class="row">
+    <button id="openApp" class="ghost" type="button">Uygulamayı aç</button>
+    <button id="options" class="link" type="button">Ayarlar</button>
+  </div>
+
+  <p id="status" class="status" role="status">Kontrol ediliyor…</p>
+  <p class="hint">Sağ tık menüsünden de gönderebilirsin.</p>
+</main>
+
+<script src="popup.js"></script>
+</body>
+</html>

@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Indirici"
+rootProject.name = "CrowDownloadManager"
 include ':app'

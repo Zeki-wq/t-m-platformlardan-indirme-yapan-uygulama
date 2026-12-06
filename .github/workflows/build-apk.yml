@@ -1,0 +1,78 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'android-app/**'
+      - '.github/workflows/build-apk.yml'
+  workflow_dispatch:
+    inputs:
+      publish_release:
+        description: 'APK dosyasini GitHub Release olarak yayinla'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+
+      - name: JDK 17 kur
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Gradle onbellegini hazirla
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-home-cache-cleanup: true
+
+      - name: Release APK derle
+        working-directory: android-app
+        run: |
+          sed -i 's/\r$//' gradlew
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon --stacktrace
+
+      - name: APK adini hazirla
+        id: apk
+        run: |
+          VER=$(grep -oP 'versionName\s+"\K[^"]+' android-app/app/build.gradle | head -n1)
+          VER=${VER:-1.4.0}
+          SRC=$(find android-app/app/build/outputs/apk/release -name "*.apk" | head -n1)
+          test -f "$SRC"
+          OUT="CrowDownloadManager-${VER}.apk"
+          cp "$SRC" "$OUT"
+          ls -lh "$OUT"
+          echo "version=$VER" >> "$GITHUB_OUTPUT"
+          echo "filename=$OUT" >> "$GITHUB_OUTPUT"
+
+      - name: APK artifact yukle
+        uses: actions/upload-artifact@v4
+        with:
+          name: CrowDownloadManager-APK-${{ steps.apk.outputs.version }}
+          path: ${{ steps.apk.outputs.filename }}
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: GitHub Release olustur veya guncelle
+        if: github.event_name == 'push' || inputs.publish_release == true
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-v${{ steps.apk.outputs.version }}
+          name: Crow Download Manager Android v${{ steps.apk.outputs.version }}
+          body: |
+            Crow Download Manager Android **v${{ steps.apk.outputs.version }}** (imzalı release APK).
+
+            - Tek APK içinde **Crow Download Manager** + **Crow Tarayıcı** kısayolu birlikte gelir.
+            - Tarayıcı içinde arama, sekmeler, hızlı erişim, yer imleri, uzun basma indirme menüsü, dosya indirme onayı ve canlı video akışı yakalama (`HLS`, `DASH`, `MP4`, `SES`).
+          files: ${{ steps.apk.outputs.filename }}
+          make_latest: false
