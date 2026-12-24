@@ -43,12 +43,12 @@
 
 Bu siteler çoğu zaman **giriş (çerez)** ister. Uygulamada bunun için ayar ekranı var:
 
-1. Uygulamayı aç → sağ üstteki **⚙ Ayarlar**.
-2. **Çerezleri al — tarayıcı** listesinden giriş yaptığın tarayıcıyı seç (Chrome, Edge, Firefox…).
-   - Tarayıcı açıkken çerez dosyası kilitli olabilir. **Test et** hata verirse tarayıcıyı tamamen kapatıp tekrar dene.
-3. Ya da **cookies.txt dosyası** yolunu göster:
+1. Uygulamayı aç → **Ayarlar** → **Giriş gerektiren siteler**.
+2. **Tarayıcı** listesinden giriş yaptığın tarayıcıyı seç (Chrome, Edge, Firefox…).
+   - Tarayıcı açıkken giriş dosyası kilitli olabilir. **Girişi dene** hata verirse tarayıcıyı tamamen kapatıp tekrar dene.
+3. Ya da **Kayıt seçenekleri** altından `cookies.txt` dosyasının yolunu göster:
    - Chrome/Edge için **“Get cookies.txt LOCALLY”** uzantısını kur, `instagram.com` sayfasında dışa aktar, dosya yolunu yaz.
-4. **Kaydet** → **Test et**. “Çerezler okundu: N adet” yazarsa hazır.
+4. **Kaydet** → **Girişi dene**. “Çerezler okundu: N adet” yazarsa hazır.
 
 Masaüstünde `ayarlar.json` dosyasını elle de düzenleyebilirsin:
 
@@ -59,7 +59,7 @@ Masaüstünde `ayarlar.json` dosyasını elle de düzenleyebilirsin:
 }
 ```
 
-Android'de uygulama, giriş gerektiren siteler için kendi içindeki yt-dlp'yi otomatik günceller. Yine sorun olursa alttaki **“yt-dlp'yi güncelle”** düğmesine bas.
+Android'de uygulama, giriş gerektiren siteler için kendi içindeki video indiriciyi otomatik günceller. Yine sorun olursa **Ayarlar → Video indirici → İndiriciyi güncelle** düğmesine bas.
 
 ## Windows — Python ile çalıştırma
 
@@ -92,7 +92,7 @@ derle.bat
 Bu betik sırayla:
 
 1. `dist\ChesterDownloadManager\ChesterDownloadManager.exe` üretir (PyInstaller, birkaç dakika).
-2. Inno Setup kuruluysa `kurulum\ChesterDownloadManager-Setup-1.5.1.exe` dosyasını oluşturur.
+2. Inno Setup kuruluysa `kurulum\ChesterDownloadManager-Setup-1.6.0.exe` dosyasını oluşturur.
 
 Sadece Inno Setup ile kurulum dosyası üretmek için:
 
@@ -114,7 +114,7 @@ Yeni mobil sürüm **Chester Download Manager** adını taşır ve şu bölümle
 | **Video** | Link yapıştır, MP4/MP3 ve kalite seç, indir; kuyruk ve iptal |
 | **Tarayıcı** | Chromium/WebView tabanlı sekmeli tarayıcı, medya algılama, indirme yakalama, çerez aktarma |
 | **İndirilenler** | `Download/Crow` klasöründeki dosyaları listele, aç, klasörü aç |
-| **Ayarlar** | Uygulama güncelleme kontrolü, yt-dlp güncelleme, depolama, ana sayfa, çerez kullanımı, varsayılan kalite |
+| **Ayarlar** | Uygulama güncelleme kontrolü, video indiriciyi güncelleme, indirme klasörü, tarayıcı ana sayfası, giriş bilgileri, varsayılan kalite |
 
 Chrome eklentisi mobil sürümde **yoktur**; tarayıcı uygulamanın içindedir. Paket kimliği `com.zeki.indirici` korunur, böylece eski APK'nın üzerine güncelleme olarak kurulabilir.
 

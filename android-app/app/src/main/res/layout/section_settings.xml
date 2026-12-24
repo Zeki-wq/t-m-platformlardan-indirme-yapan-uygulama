@@ -18,7 +18,7 @@
             android:layout_height="wrap_content"
             android:text="@string/settings_title"
             android:textColor="@color/text"
-            android:textSize="26sp"
+            android:textSize="24sp"
             android:textStyle="bold" />
 
         <!-- İndirme motoru -->

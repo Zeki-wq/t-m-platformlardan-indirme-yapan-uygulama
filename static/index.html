@@ -25,14 +25,14 @@
     <div class="sidebar-brand">
       <button type="button" class="brand" data-view="manager" aria-label="Chester Download Manager">
         <span class="logo" aria-hidden="true">
-          <img src="/static/crow.png" alt="" width="30" height="30">
+          <img src="/static/crow.png" alt="" width="34" height="34">
         </span>
         <span class="brand-text">
           <span class="brand-name">Chester</span>
-          <span class="brand-sub">Download Manager</span>
+          <span class="brand-sub">İndirme Yöneticisi</span>
         </span>
       </button>
-      <span class="version-badge" id="versionBadge">v1.5.1</span>
+      <span class="version-badge" id="versionBadge">v1.6.0</span>
     </div>
 
     <div class="sidebar-group">
@@ -48,7 +48,7 @@
         <button type="button" class="sidebtn" data-cat="active">
           <span class="sidebtn-main">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>
-            <span>Aktif</span>
+            <span>İndiriliyor</span>
           </span>
           <span class="sidecount" id="catCountActive">0</span>
         </button>
@@ -63,7 +63,7 @@
     </div>
 
     <div class="sidebar-group">
-      <span class="sidebar-label" data-i18n-group="types">Dosya Türleri</span>
+      <span class="sidebar-label" data-i18n-group="types">Kategoriler</span>
       <nav class="sidebar-nav" aria-label="Dosya türleri">
         <button type="button" class="sidebtn" data-cat="video">
           <span class="sidebtn-main">
@@ -123,7 +123,7 @@
         <button type="button" class="sidebtn navlink" data-view="video">
           <span class="sidebtn-main">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="M21 21l-4.3-4.3"/></svg>
-            <span>Video Ara &amp; Önizle</span>
+            <span>Video &amp; Müzik</span>
           </span>
         </button>
         <button type="button" class="sidebtn navlink" data-view="extension">
@@ -136,17 +136,17 @@
     </div>
 
     <div class="sidebar-foot">
-      <div class="speed-card speed-card-col" aria-live="polite">
+      <div class="speed-card" aria-live="polite">
         <div class="speed-top">
-          <span class="speed-label">Toplam Hız</span>
-          <strong class="speed-val" id="totalSpeed">↓ 0 B/sn</strong>
+          <span class="speed-label">Anlık hız</span>
+          <strong class="speed-val" id="totalSpeed">0 B/sn</strong>
         </div>
         <svg id="speedSpark" class="speed-spark" viewBox="0 0 180 26" preserveAspectRatio="none" aria-hidden="true">
           <polygon id="speedSparkArea" points="0,26 180,26"></polygon>
           <polyline id="speedSparkLine" points="0,25 180,25"></polyline>
         </svg>
         <label class="speed-limit-row">
-          <span id="speedLimitLabel">Sınır</span>
+          <span id="speedLimitLabel">Hız sınırı</span>
           <select id="speedLimitSelect" aria-label="Hız sınırı">
             <option value="0">Sınırsız</option>
             <option value="512">512 KB/sn</option>
@@ -166,7 +166,7 @@
         <span id="updateBannerText">Yeni sürüm var</span>
       </button>
 
-      <div class="status-pill" id="statusPill" title="Sistem durumu" role="status" aria-live="polite">
+      <div class="status-pill" id="statusPill" title="Uygulama durumu" role="status" aria-live="polite">
         <span class="dot" aria-hidden="true"></span>
         <span id="statusText">Bağlanıyor…</span>
       </div>
@@ -180,7 +180,7 @@
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
           <span>Klasör</span>
         </button>
-        <button type="button" class="btn ghost small" id="settingsBtn" title="Çerez ve giriş ayarları">
+        <button type="button" class="btn ghost small" id="settingsBtn" title="Ayarlar">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 .6 1.7 1.7 0 0 0-.4 1.1V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 8.6 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-.6-1 1.7 1.7 0 0 0-1.1-.4H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 8.6a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-.6 1.7 1.7 0 0 0 .4-1.1V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15 4.6a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9v0a1.7 1.7 0 0 0 .6 1 1.7 1.7 0 0 0 1.1.4H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51.6z"/></svg>
           <span>Ayarlar</span>
         </button>
@@ -193,112 +193,115 @@
     <!-- --------------------------- İNDİRME YÖNETİCİSİ --------------------------- -->
     <section class="view" data-view-panel="manager" aria-labelledby="managerTitle">
       <header class="view-head compact-head">
-        <div>
+        <div class="head-title">
           <h1 id="managerTitle">İndirmeler</h1>
+          <p class="sub" id="managerSummary">Tüm indirmelerin tek yerde</p>
         </div>
         <div class="head-right-group">
-          <button type="button" class="btn ghost small" id="openBatchBtn" title="Birden fazla bağlantıyı tek seferde ekle">
-            + Toplu ekle
-          </button>
+          <button type="button" class="btn ghost small" id="openBatchBtn" title="Birden fazla bağlantıyı tek seferde ekle">+ Toplu indirme</button>
         </div>
       </header>
 
-      <section class="panel link-panel" aria-labelledby="linkPanelTitle">
+      <section class="link-panel" aria-labelledby="linkPanelTitle">
         <h2 id="linkPanelTitle" class="visually-hidden">Yeni indirme bağlantısı</h2>
         <form id="linkForm" class="link-form" autocomplete="off" novalidate>
           <div class="link-row">
             <span class="search-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1L11 4.9"/><path d="M14 11a5 5 0 0 0-7.1 0l-2.4 2.4a5 5 0 0 0 7.1 7.1L13 19.1"/></svg>
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1L11 4.9"/><path d="M14 11a5 5 0 0 0-7.1 0l-2.4 2.4a5 5 0 0 0 7.1 7.1L13 19.1"/></svg>
             </span>
             <input id="linkUrl" type="text" spellcheck="false" inputmode="url"
-                   placeholder="Doğrudan dosya veya video bağlantısı yapıştır (https://...)"
+                   placeholder="Bağlantıyı buraya yapıştır (https://...)"
                    aria-label="İndirilecek dosya bağlantısı">
-            <button type="button" class="btn ghost" id="linkPasteBtn" title="Panodan yapıştır">Yapıştır</button>
-            <button type="button" class="btn ghost" id="linkProbe">Kontrol et</button>
-            <button type="submit" class="btn primary" id="linkStart">İndir</button>
+            <button type="button" class="btn ghost" id="linkPasteBtn" title="Panodan yapıştır">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>
+              <span>Yapıştır</span>
+            </button>
+            <button type="submit" class="btn primary" id="linkStart">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>
+              <span>İndir</span>
+            </button>
           </div>
 
           <div id="fileInfo" class="file-info" hidden></div>
 
           <details class="link-advanced">
-            <summary>Gelişmiş seçenekler</summary>
+            <summary>Kayıt seçenekleri</summary>
             <div class="link-fields">
               <label>
-                <span>Dosya adı</span>
-                <input id="linkName" type="text" spellcheck="false" placeholder="Sunucudan gelen ad kullanılır">
+                <span>Farklı kaydet <em>(isteğe bağlı)</em></span>
+                <input id="linkName" type="text" spellcheck="false" placeholder="Dosyanın kendi adı kullanılır">
               </label>
               <label>
-                <span>Bağlantı sayısı</span>
-                <select id="linkSegments">
-                  <option value="0" selected>Otomatik</option>
-                  <option value="1">1 (tek akış)</option>
-                  <option value="4">4 bağlantı</option>
-                  <option value="8">8 bağlantı</option>
-                  <option value="16">16 bağlantı</option>
-                  <option value="32">32 bağlantı (maksimum)</option>
-                </select>
-              </label>
-              <label class="span-2">
-                <span>Kayıt klasörü <em>(isteğe bağlı)</em></span>
+                <span>Klasör <em>(isteğe bağlı)</em></span>
                 <div class="dir-row">
-                  <input id="linkDir" type="text" spellcheck="false" placeholder="Ayarlardaki varsayılan klasör kullanılır">
+                  <input id="linkDir" type="text" spellcheck="false" placeholder="Ayarlardaki klasör kullanılır">
                   <button type="button" class="btn ghost small" id="linkPickDir">Gözat…</button>
                 </div>
               </label>
-              <label class="span-2">
-                <span>Referer <em>(isteğe bağlı)</em></span>
-                <input id="linkReferer" type="text" spellcheck="false" placeholder="https://site.com/indirme-sayfasi">
-              </label>
             </div>
-            <p class="hint-small">Bazı sunucular indirmeye yalnızca kendi sayfasından izin verir. Gerekirse dosyanın bulunduğu sayfanın adresini yaz. Çerez gerekiyorsa Ayarlar bölümündeki tarayıcı çerezleri kullanılır.</p>
           </details>
         </form>
       </section>
 
-      <section class="panel" aria-labelledby="jobsHeading">
-        <div class="panel-head jobs-toolbar">
-          <div class="panel-heading">
-            <h2 id="jobsHeading">İndirmeler · Tümü</h2>
+      <section class="jobs-panel" aria-labelledby="jobsHeading">
+        <div class="jobs-top">
+          <div class="jobs-title-row">
+            <h2 id="jobsHeading">Tüm indirmeler</h2>
+            <span class="count-pill" id="jobsCount">0</span>
           </div>
           <div class="jobs-controls">
             <input id="jobsSearch" class="jobs-search" type="search" placeholder="İndirmelerde ara…" aria-label="İndirmelerde ara">
             <select id="jobsSort" class="jobs-sort" aria-label="Sıralama">
-              <option value="newest">Yeni → Eski</option>
-              <option value="oldest">Eski → Yeni</option>
-              <option value="name">Ad (A–Z)</option>
-              <option value="size">Boyut (Büyük → Küçük)</option>
-              <option value="status">Durum</option>
+              <option value="newest">En yeni</option>
+              <option value="oldest">En eski</option>
+              <option value="name">Ada göre</option>
+              <option value="size">Boyuta göre</option>
+              <option value="status">Duruma göre</option>
             </select>
-            <button type="button" class="btn ghost small" id="pauseAllBtn" title="Tüm aktif indirmeleri durdur">Tümünü durdur</button>
-            <button type="button" class="btn ghost small" id="resumeAllBtn" title="Durdurulan/hatalı tüm indirmeleri devam ettir">Tümünü devam ettir</button>
-            <button type="button" class="btn ghost small" id="clearJobs">Bitenleri temizle</button>
-            <button type="button" class="btn ghost small" id="openFolder">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-              <span>Klasörü aç</span>
-            </button>
           </div>
         </div>
+        <div class="jobs-toolbar">
+          <button type="button" class="btn ghost small" id="pauseAllBtn" title="Tüm aktif indirmeleri durdur">Tümünü durdur</button>
+          <button type="button" class="btn ghost small" id="resumeAllBtn" title="Durdurulan indirmeleri sürdür">Tümünü sürdür</button>
+          <button type="button" class="btn ghost small" id="clearJobs">Tamamlananları temizle</button>
+          <button type="button" class="btn ghost small" id="openFolder" title="İndirme klasörünü aç">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            <span>Klasörü aç</span>
+          </button>
+        </div>
         <div id="jobs" class="jobs" role="list" aria-label="İndirme listesi"></div>
-        <div id="jobsEmpty" class="empty" role="status">Henüz indirme yok. Yukarıya bir bağlantı yapıştır veya Video Ara sekmesinden ekle.</div>
+        <div id="jobsEmpty" class="empty-state" role="status">
+          <span class="empty-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>
+          </span>
+          <strong id="jobsEmptyTitle">Henüz indirme yok</strong>
+          <p id="jobsEmptyText">Yukarıdaki alana bir bağlantı yapıştır ya da video araması yap.</p>
+          <div class="empty-actions">
+            <button type="button" class="btn primary small" id="emptyFocusLink">Bağlantı yapıştır</button>
+            <button type="button" class="btn ghost small" data-view="video">Video ara</button>
+          </div>
+        </div>
       </section>
     </section>
 
     <!-- ------------------------------ VİDEO ------------------------------ -->
     <section class="view" data-view-panel="video" aria-labelledby="videoTitle" hidden>
-      <header class="view-head">
-        <h1 id="videoTitle">Video ve müzik</h1>
-        <p class="sub">Bağlantı yapıştır veya arama yap.</p>
+      <header class="view-head video-head">
+        <div class="head-title">
+          <h1 id="videoTitle">Video &amp; Müzik</h1>
+          <p class="sub">Bağlantıyı yapıştır ya da aramak istediğin videoyu yaz.</p>
+        </div>
 
         <form id="searchForm" class="searchbar" autocomplete="off" role="search" aria-label="Video veya müzik ara">
           <span class="search-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7.5"/><path d="M21 21l-4.3-4.3"/></svg>
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7.5"/><path d="M21 21l-4.3-4.3"/></svg>
           </span>
           <input id="q" name="q" type="text" inputmode="text"
-                 placeholder="Bağlantı yapıştır veya video / şarkı adı yaz"
+                 placeholder="Bağlantı yapıştır veya video / şarkı ara"
                  spellcheck="false" autocomplete="off" aria-label="Bağlantı veya arama terimi"
                  autocapitalize="off" autocorrect="off">
           <button type="button" class="btn ghost" id="pasteBtn" title="Panodan yapıştır">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>
             <span>Yapıştır</span>
           </button>
           <button type="submit" class="btn primary" id="goBtn">
@@ -307,13 +310,33 @@
           </button>
         </form>
 
-        <p class="supported">YouTube, Instagram, TikTok, X, SoundCloud, Vimeo, Facebook, Pinterest ve diğer desteklenen siteler.</p>
+        <div class="site-chips" aria-label="Desteklenen siteler">
+          <span>YouTube</span><span>Instagram</span><span>TikTok</span><span>X</span><span>SoundCloud</span><span>Vimeo</span><span>Facebook</span><span>Pinterest</span><span>+ daha fazlası</span>
+        </div>
       </header>
+
+      <section id="videoIntro" class="intro-grid" aria-label="Nasıl çalışır">
+        <div class="intro-card">
+          <span class="intro-num">1</span>
+          <b>Bağlantıyı yapıştır</b>
+          <p>Videoyu açtığın sitenin adresini kopyalayıp yukarıdaki alana yapıştır.</p>
+        </div>
+        <div class="intro-card">
+          <span class="intro-num">2</span>
+          <b>Önizle ve seç</b>
+          <p>Videoyu burada izleyebilir, kaliteyi ve formatı kendine göre seçebilirsin.</p>
+        </div>
+        <div class="intro-card">
+          <span class="intro-num">3</span>
+          <b>İndir</b>
+          <p>Tek tıkla MP4 video veya MP3 ses olarak indir. İndirmeleri İndirilenler sayfasından takip et.</p>
+        </div>
+      </section>
 
       <section id="playerPanel" class="panel player-panel" hidden aria-labelledby="playerHeading">
         <div class="panel-head">
           <div class="panel-heading">
-            <h2 id="playerHeading">Oynatıcı</h2>
+            <h2 id="playerHeading">Önizleme</h2>
           </div>
           <div class="player-head-actions">
             <div class="segmented" id="playerModeSwitch" role="group" aria-label="Önizleme türü">
@@ -367,7 +390,7 @@
               </button>
               <button type="button" class="btn ghost wide" id="playerDownloadAudio" disabled>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-                <span>Ses indir (MP3)</span>
+                <span>MP3 olarak indir</span>
               </button>
               <button type="button" class="btn ghost small wide" id="playerAdvanced" disabled>Tüm indirme seçenekleri</button>
             </div>
@@ -383,15 +406,20 @@
           <button type="button" class="btn ghost small" id="clearResults">Temizle</button>
         </div>
         <div id="results" class="grid" role="list" aria-label="Video listesi"></div>
-        <div id="resultsEmpty" class="empty" hidden>Sonuç bulunamadı. Farklı bir terim dene.</div>
+        <div id="resultsEmpty" class="empty-state compact" hidden>
+          <strong>Sonuç bulunamadı</strong>
+          <p>Farklı bir kelimeyle aramayı dene ya da doğrudan bağlantı yapıştır.</p>
+        </div>
       </section>
     </section>
 
     <!-- --------------------------- CHROME EKLENTİSİ --------------------------- -->
     <section class="view" data-view-panel="extension" aria-labelledby="extensionTitle" hidden>
       <header class="view-head">
-        <h1 id="extensionTitle">Chrome eklentisi</h1>
-        <p class="sub">Tarayıcı indirmelerini ve sayfadaki videoları doğrudan Chester'a gönderir.</p>
+        <div class="head-title">
+          <h1 id="extensionTitle">Chrome Eklentisi</h1>
+          <p class="sub">Tarayıcıdan başlattığın indirmeleri Chester'a aktarır, sayfadaki videoları yakalar.</p>
+        </div>
       </header>
 
       <div class="extension-grid">
@@ -404,11 +432,10 @@
           </div>
 
           <ol class="steps">
-            <li><span>1</span><div><b>Eklenti klasörünü aç</b><p>Aşağıdaki düğme, kurulumla birlikte gelen eklenti klasörünü açar.</p></div></li>
-            <li><span>2</span><div><b>chrome://extensions adresine git</b><p>Chrome'da yeni sekmede bu adresi aç.</p></div></li>
-            <li><span>3</span><div><b>Geliştirici modunu aç</b><p>Sağ üstteki “Geliştirici modu” anahtarını etkinleştir.</p></div></li>
-            <li><span>4</span><div><b>Paketlenmemiş öğe yükle</b><p>“Paketlenmemiş öğe yükle”ye bas, açılan klasörü seç.</p></div></li>
-            <li><span>5</span><div><b>Otomatik yakalama &amp; sağ tık</b><p>İndirme başlattığında Chester otomatik devralır; ayrıca herhangi bir bağlantıya sağ tıklayıp <b>Chester ile indir</b> diyebilirsin.</p></div></li>
+            <li><span>1</span><div><b>Eklenti klasörünü aç</b><p>Aşağıdaki düğme, uygulamayla birlikte gelen eklenti klasörünü açar.</p></div></li>
+            <li><span>2</span><div><b>Chrome'da <code>chrome://extensions</code> adresini aç</b><p>Yeni bir sekmede bu adresi yaz.</p></div></li>
+            <li><span>3</span><div><b>Geliştirici modunu aç</b><p>Sayfanın sağ üstündeki “Geliştirici modu” anahtarını etkinleştir.</p></div></li>
+            <li><span>4</span><div><b>“Paketlenmemiş öğe yükle”ye bas</b><p>Açılan pencerede 1. adımda açtığın klasörü seç. Hepsi bu kadar.</p></div></li>
           </ol>
 
           <div class="ext-actions">
@@ -423,28 +450,22 @@
 
         <aside class="ext-side">
           <section class="panel">
-            <h2>Özellikler</h2>
+            <h2>Neler yapar?</h2>
             <ul class="checks">
-              <li>Tarayıcıda başlayan indirmeleri Chester açıkken devralır.</li>
-              <li>Bağlantı, video, ses ve görsellere sağ tık menüsü ekler.</li>
-              <li>Sayfadaki video akışlarını (HLS, DASH, MP4) algılar.</li>
-              <li>İndirme başlamadan önce dosya adı, boyut ve bağlantı sayısı seçilebilir.</li>
-              <li>Eklenti ayarlarından uygulama portu değiştirilebilir.</li>
+              <li>Chrome'da başlattığın indirmeleri Chester'a aktarır.</li>
+              <li>Sayfadaki videoları bulur, MP4 veya MP3 olarak indirmene yardım eder.</li>
+              <li>Bağlantılara sağ tıklayıp <b>Chester ile indir</b> demeni sağlar.</li>
+              <li>İndirme başlamadan dosya adını ve kayıt klasörünü seçebilirsin.</li>
             </ul>
           </section>
 
           <section class="panel note-panel">
-            <h2>Not</h2>
-            <p>Eklenti yerel klasörden yüklenir. Uygulamayı güncelledikten sonra Chrome eklentiler sayfasından <b>Yenile</b> düğmesine bas.</p>
+            <h2>Küçük bir not</h2>
+            <p>Chester'ı güncelledikten sonra eklentiyi yenilemeyi unutma: Chrome'da <code>chrome://extensions</code> sayfasında eklentinin altındaki <b>Yenile</b> düğmesine bas.</p>
           </section>
         </aside>
       </div>
     </section>
-
-    <footer class="foot" role="contentinfo">
-      <span class="muted">Chester Download Manager</span>
-      <button type="button" class="linkbtn" id="updateBtn">Video motorunu güncelle</button>
-    </footer>
   </main>
 </div>
 

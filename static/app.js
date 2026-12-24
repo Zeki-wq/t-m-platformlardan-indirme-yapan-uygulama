@@ -58,7 +58,7 @@
   const I18N_EN = {
     cats: {
       all: "All",
-      active: "Active",
+      active: "Downloading",
       done: "Completed",
       video: "Video",
       audio: "Music",
@@ -68,32 +68,32 @@
       image: "Images",
       other: "Other",
     },
-    tools: { video: "Search & Preview", extension: "Chrome Extension" },
-    sidebarLabels: ["Downloads", "File Types", "Tools"],
-    speedLabel: "Total Speed",
-    speedLimitLabel: "Limit",
+    tools: { video: "Video & Music", extension: "Chrome Extension" },
+    sidebarLabels: ["Downloads", "Categories", "Tools"],
+    speedLabel: "Current speed",
+    speedLimitLabel: "Speed limit",
     folderBtn: "Folder",
     settingsBtn: "Settings",
     managerH1: "Downloads",
-    linkPlaceholder: "Paste direct file or video URL (https://...)",
+    linkPlaceholder: "Paste a link here (https://...)",
     probeBtn: "Check",
     startBtn: "Download",
-    batchBtn: "+ Batch add",
+    batchBtn: "+ Batch download",
     pauseAllBtn: "Pause all",
     resumeAllBtn: "Resume all",
     jobsSearch: "Search downloads…",
     clearJobs: "Clear finished",
     openFolder: "Open folder",
-    videoH1: "Video & music",
-    qPlaceholder: "Paste link or type video / song name",
+    videoH1: "Video & Music",
+    qPlaceholder: "Paste a link or search for a video / song",
     pasteBtn: "Paste",
-    extH1: "Chrome extension",
+    extH1: "Chrome Extension",
   };
 
   const I18N_TR = {
     cats: {
       all: "Tümü",
-      active: "Aktif",
+      active: "İndiriliyor",
       done: "Tamamlanan",
       video: "Video",
       audio: "Müzik",
@@ -103,26 +103,26 @@
       image: "Görseller",
       other: "Diğer",
     },
-    tools: { video: "Video Ara & Önizle", extension: "Chrome Eklentisi" },
-    sidebarLabels: ["İndirmeler", "Dosya Türleri", "Araçlar"],
-    speedLabel: "Toplam Hız",
-    speedLimitLabel: "Sınır",
+    tools: { video: "Video ve Müzik", extension: "Chrome Eklentisi" },
+    sidebarLabels: ["İndirmeler", "Kategoriler", "Araçlar"],
+    speedLabel: "Anlık hız",
+    speedLimitLabel: "Hız sınırı",
     folderBtn: "Klasör",
     settingsBtn: "Ayarlar",
     managerH1: "İndirmeler",
-    linkPlaceholder: "Doğrudan dosya veya video bağlantısı yapıştır (https://...)",
+    linkPlaceholder: "Bağlantıyı buraya yapıştır (https://...)",
     probeBtn: "Kontrol et",
     startBtn: "İndir",
-    batchBtn: "+ Toplu ekle",
+    batchBtn: "+ Toplu indirme",
     pauseAllBtn: "Tümünü durdur",
-    resumeAllBtn: "Tümünü devam ettir",
+    resumeAllBtn: "Tümünü sürdür",
     jobsSearch: "İndirmelerde ara…",
-    clearJobs: "Bitenleri temizle",
+    clearJobs: "Tamamlananları temizle",
     openFolder: "Klasörü aç",
-    videoH1: "Video ve müzik",
-    qPlaceholder: "Bağlantı yapıştır veya video / şarkı adı yaz",
+    videoH1: "Video ve Müzik",
+    qPlaceholder: "Bağlantı yapıştır veya video / şarkı ara",
     pasteBtn: "Yapıştır",
-    extH1: "Chrome eklentisi",
+    extH1: "Chrome Eklentisi",
   };
 
   function applyLanguage(lang, persist = true) {
@@ -153,9 +153,9 @@
     setText("#settingsBtn span", dict.settingsBtn);
     setText("#managerTitle", dict.managerH1);
     if (linkUrlInput) linkUrlInput.placeholder = dict.linkPlaceholder;
-    setText("#linkPasteBtn", dict.pasteBtn);
+    setText("#linkPasteBtn span", dict.pasteBtn);
     setText("#linkProbe", dict.probeBtn);
-    setText("#linkStart", dict.startBtn);
+    setText("#linkStart span", dict.startBtn);
     if ($("#jobsSearch")) $("#jobsSearch").placeholder = dict.jobsSearch;
     setText("#clearJobs", dict.clearJobs);
     setText("#openFolder span", dict.openFolder);
@@ -204,7 +204,16 @@
     archive: "ZIP",
     document: "DOC",
     image: "IMG",
-    other: "FILE",
+    other: "DOSYA",
+  };
+  const CATEGORY_ICONS = {
+    video: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M10 9.2v5.6l4.8-2.8z"/></svg>`,
+    audio: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>`,
+    program: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6"/></svg>`,
+    archive: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8"/><rect x="2" y="3" width="20" height="5" rx="1"/><path d="M10 12h4"/></svg>`,
+    document: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>`,
+    image: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2.5"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>`,
+    other: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 2v7h7"/></svg>`,
   };
 
   const player = {
@@ -433,12 +442,12 @@
       pill.classList.remove("err", "warn", "ok");
       if (status.ffmpeg) {
         pill.classList.add("ok");
-        text.textContent = "FFmpeg hazır";
-        pill.title = `FFmpeg: ${status.ffmpeg_path}`;
+        text.textContent = "Hazır";
+        pill.title = "Video ve müzik dönüştürme hazır.";
       } else {
         pill.classList.add("warn");
-        text.textContent = "FFmpeg yok";
-        pill.title = "FFmpeg bulunamadı. MP3 dönüştürme ve video birleştirme devre dışı.";
+        text.textContent = "Dönüştürücü eksik";
+        pill.title = "Dönüştürücü bulunamadı. MP3 ve video birleştirme kullanılamaz.";
       }
       if (status.version && $("#versionBadge")) {
         $("#versionBadge").textContent = `v${status.version}`;
@@ -461,8 +470,8 @@
     } catch {
       pill.classList.remove("ok", "warn");
       pill.classList.add("err");
-      text.textContent = "Sunucu kapalı";
-      pill.title = "Uygulama sunucusuna ulaşılamadı.";
+      text.textContent = "Bağlantı yok";
+      pill.title = "Uygulamaya şu an ulaşılamıyor.";
     }
   }
 
@@ -1310,119 +1319,128 @@
       </option>`).join("");
 
     const activeNote = settings.active
-      ? `<p class="hint-small ok">Etkin çerez kaynağı: ${esc(settings.active)}</p>`
-      : `<p class="hint-small">Çerez seçili değil. Giriş isteyen siteler için aşağıdan tarayıcı seçebilirsin.</p>`;
+      ? `<p class="hint-small ok">Giriş bilgileri şuradan alınıyor: ${esc(settings.active)}</p>`
+      : `<p class="hint-small">Tarayıcı seçilmedi. Giriş isteyen siteler için tarayıcını seçebilirsin.</p>`;
 
     const autoClearChecked = settings.auto_clear_done ? "checked" : "";
 
     modalBody.innerHTML = `
       <div class="settings">
-        <h3 id="modalTitle">Ayarlar</h3>
-        <p class="muted">
-          Instagram, TikTok, Facebook, Spotify gibi siteler çoğu zaman giriş (çerez) ister.
-          Tarayıcını seç ya da dışa aktardığın <code>cookies.txt</code> dosyasını göster.
-        </p>
-        ${activeNote}
-
-        <div class="field">
-          <label>İndirme klasörü / Download folder</label>
-          <div class="dir-row">
-            <input id="setDownloadDir" type="text" spellcheck="false"
-                   placeholder="${esc(settings.default_download_dir || "")}"
-                   value="${esc(settings.download_dir || "")}">
-            <button type="button" class="btn ghost small" id="pickSettingsDir">Gözat…</button>
-            <button type="button" class="btn ghost small" id="resetSettingsDir">Varsayılan</button>
-          </div>
-          <p class="hint-small">Boş bırakılırsa: <code>${esc(settings.default_download_dir || "")}</code></p>
+        <div class="modal-heading">
+          <h3 id="modalTitle">Ayarlar</h3>
+          <p class="muted">Chester'ın neyi nereye kaydedeceğini ve nasıl indireceğini seç.</p>
         </div>
 
-        <div class="settings-grid-2">
+        <section class="settings-section">
+          <h4>Kayıt yeri</h4>
           <div class="field">
-            <label>Aynı anda indirme (1–5)</label>
-            <select id="setMaxConcurrent">
-              ${[1, 2, 3, 4, 5].map((n) => `<option value="${n}" ${Number(settings.max_concurrent || 2) === n ? "selected" : ""}>${n} eşzamanlı</option>`).join("")}
-            </select>
-          </div>
-          <div class="field">
-            <label>Hız sınırı (KB/sn · 0=sınırsız)</label>
-            <input id="setSpeedLimit" type="number" min="0" step="128"
-                   value="${esc(settings.speed_limit_kbps || 0)}">
-          </div>
-        </div>
-
-        <div class="settings-grid-2">
-          <div class="field">
-            <label>Tüm indirmeler bitince</label>
-            <select id="setOnQueueDone">
-              <option value="none" ${(settings.on_queue_done || "none") === "none" ? "selected" : ""}>Hiçbir şey yapma</option>
-              <option value="quit" ${settings.on_queue_done === "quit" ? "selected" : ""}>Uygulamayı kapat</option>
-              <option value="sleep" ${settings.on_queue_done === "sleep" ? "selected" : ""}>Bilgisayarı uyut</option>
-            </select>
-          </div>
-          <div class="field">
-            <label>Dil / Language</label>
-            <select id="setLanguage">
-              <option value="tr" ${settings.language !== "en" ? "selected" : ""}>Türkçe (TR)</option>
-              <option value="en" ${settings.language === "en" ? "selected" : ""}>English (EN)</option>
-            </select>
-          </div>
-        </div>
-
-        <label class="check">
-          <input type="checkbox" id="autoCategorizeChk" ${settings.auto_categorize ? "checked" : ""}>
-          Dosya türüne göre otomatik alt klasörlere ayır (Programlar, Arşivler, Belgeler…)
-        </label>
-
-        <label class="check">
-          <input type="checkbox" id="autoStartFilesChk" ${settings.auto_start_files ? "checked" : ""}>
-          Tarayıcı eklentisinden gelen dosyaları onay beklemeden hemen indir
-        </label>
-
-        <div class="field">
-          <label>Tarayıcı çerezleri</label>
-          <select id="setBrowser">${options}</select>
-          <p class="hint-small">
-            Seçtiğin tarayıcıda ilgili siteye giriş yapmış olmalısın.
-            Tarayıcı açıkken çerez dosyası kilitli olabilir; o durumda tarayıcıyı tamamen kapatıp
-            <b>Test et</b>'e bas.
-            <br><b>Spotify için:</b> Chrome/Edge'de <b>open.spotify.com</b>'da giriş yapmış olmalısın.
-            Sadece <b>Premium</b> hesaplar tam parçayı indirebilir.
-          </p>
-        </div>
-
-        <div class="field">
-          <label>veya cookies.txt dosyası (tam yol)</label>
-          <input id="setCookiesFile" type="text" spellcheck="false"
-                 placeholder="C:\\Users\\Kullanici\\Downloads\\cookies.txt"
-                 value="${esc(settings.cookies_file || "")}">
-          <p class="hint-small">
-            Chrome/Edge için <b>“Get cookies.txt LOCALLY”</b> uzantısıyla instagram.com /
-            open.spotify.com çerezlerini dışa aktarabilirsin. Dosya yolu varsa tarayıcı seçiminden önce gelir.
-          </p>
-        </div>
-
-        <label class="check">
-          <input type="checkbox" id="autoClearChk" ${autoClearChecked}>
-          Biten indirmeleri 25 saniye sonra listeden kaldır
-        </label>
-
-        <div class="update-box" id="settingsUpdateBox">
-          <div class="update-box-head">
-            <div>
-              <strong>Uygulama güncellemesi</strong>
-              <p class="hint-small">Mevcut sürüm: ${esc(versionLabel(settings.version))}</p>
+            <label>İndirmelerin kaydedileceği klasör</label>
+            <div class="dir-row">
+              <input id="setDownloadDir" type="text" spellcheck="false"
+                     placeholder="${esc(settings.default_download_dir || "")}"
+                     value="${esc(settings.download_dir || "")}">
+              <button type="button" class="btn ghost small" id="pickSettingsDir">Gözat…</button>
+              <button type="button" class="btn ghost small" id="resetSettingsDir">Varsayılan</button>
             </div>
-            <button type="button" class="btn ghost small" id="checkAppUpdate">Kontrol et</button>
+            <p class="hint-small">Boş bırakılırsa kendi belgelerindeki <code>indirilenler</code> klasörü kullanılır.</p>
           </div>
-          <p class="hint-small" id="settingsUpdateResult">GitHub üzerindeki son sürüm kontrol edilir.</p>
-        </div>
+        </section>
+
+        <section class="settings-section">
+          <h4>İndirme kuralları</h4>
+          <div class="settings-grid-2">
+            <div class="field">
+              <label>Aynı anda kaç dosya indirilsin?</label>
+              <select id="setMaxConcurrent">
+                ${[1, 2, 3, 4, 5].map((n) => `<option value="${n}" ${Number(settings.max_concurrent || 2) === n ? "selected" : ""}>${n} dosya</option>`).join("")}
+              </select>
+            </div>
+            <div class="field">
+              <label>Hız sınırı <span class="muted">(KB/sn · 0 = sınırsız)</span></label>
+              <input id="setSpeedLimit" type="number" min="0" step="128"
+                     value="${esc(settings.speed_limit_kbps || 0)}">
+            </div>
+            <div class="field">
+              <label>Tüm indirmeler bitince</label>
+              <select id="setOnQueueDone">
+                <option value="none" ${(settings.on_queue_done || "none") === "none" ? "selected" : ""}>Hiçbir şey yapma</option>
+                <option value="quit" ${settings.on_queue_done === "quit" ? "selected" : ""}>Uygulamayı kapat</option>
+                <option value="sleep" ${settings.on_queue_done === "sleep" ? "selected" : ""}>Bilgisayarı uyut</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Dil</label>
+              <select id="setLanguage">
+                <option value="tr" ${settings.language !== "en" ? "selected" : ""}>Türkçe</option>
+                <option value="en" ${settings.language === "en" ? "selected" : ""}>English</option>
+              </select>
+            </div>
+          </div>
+
+          <label class="check">
+            <input type="checkbox" id="autoCategorizeChk" ${settings.auto_categorize ? "checked" : ""}>
+            Dosyaları türüne göre alt klasörlere ayır (Video, Müzik, Programlar…)
+          </label>
+
+          <label class="check">
+            <input type="checkbox" id="autoStartFilesChk" ${settings.auto_start_files ? "checked" : ""}>
+            Tarayıcı eklentisinden gelen indirmeleri sormadan başlat
+          </label>
+
+          <label class="check">
+            <input type="checkbox" id="autoClearChk" ${autoClearChecked}>
+            Biten indirmeleri bir süre sonra listeden kaldır
+          </label>
+        </section>
+
+        <section class="settings-section">
+          <h4>Giriş gerektiren siteler</h4>
+          <div class="field">
+            <label>Giriş bilgilerini al</label>
+            <select id="setBrowser">${options}</select>
+            ${activeNote}
+            <p class="hint-small">
+              Instagram, TikTok, YouTube gibi bazı siteler giriş yapmanı ister.
+              Seçtiğin tarayıcıda o siteye giriş yapmış olman yeterli.
+            </p>
+          </div>
+
+          <details class="settings-advanced">
+            <summary>Gelişmiş: dışa aktarılmış çerez dosyası kullan</summary>
+            <div class="field">
+              <label>Çerez dosyasının tam yolu</label>
+              <input id="setCookiesFile" type="text" spellcheck="false"
+                     placeholder="C:\\Users\\Kullanici\\Downloads\\cookies.txt"
+                     value="${esc(settings.cookies_file || "")}">
+              <p class="hint-small">
+                Bu alan doldurulursa tarayıcı seçimi yerine bu dosya kullanılır.
+              </p>
+            </div>
+          </details>
+
+          <div class="login-test-row">
+            <button type="button" class="btn ghost small" id="testCookies">Girişi dene</button>
+            <span class="hint-small muted" id="settingsResult"></span>
+          </div>
+        </section>
+
+        <section class="settings-section">
+          <h4>Uygulama</h4>
+          <div class="update-box" id="settingsUpdateBox">
+            <div class="update-box-head">
+              <div>
+                <strong>Uygulama güncellemesi</strong>
+                <p class="hint-small">Mevcut sürüm: ${esc(versionLabel(settings.version))}</p>
+              </div>
+              <button type="button" class="btn ghost small" id="checkAppUpdate">Kontrol et</button>
+            </div>
+            <p class="hint-small" id="settingsUpdateResult">Yeni sürüm olup olmadığını kontrol et.</p>
+          </div>
+        </section>
 
         <div class="modal-actions settings-actions">
-          <button type="button" class="btn ghost" id="testCookies">Test et</button>
           <button type="button" class="btn primary" id="saveSettings">Kaydet</button>
         </div>
-        <div id="settingsResult" class="hint-small"></div>
-        <p class="hint-small muted">Ayar dosyası: ${esc(settings.config_path || "ayarlar.json")}</p>
       </div>`;
     updateSettingsSummary();
   }
@@ -1545,7 +1563,7 @@
   function jobModeLabel(job) {
     if (job.mode === "file" || job.kind === "file") {
       const count = Number(job.connections) || 0;
-      return count > 1 ? `Dosya · ${count} bağlantı` : "Dosya";
+      return count > 1 ? `Dosya · ${count} parça` : "Dosya";
     }
     if (job.mode === "audio") {
       const codec = (job.audio_format || "mp3").toUpperCase();
@@ -1603,30 +1621,32 @@
     document.body.classList.add("locked");
     modalBody.innerHTML = `
       <div class="settings">
-        <h3 id="modalTitle">${currentLang === "en" ? "Batch add downloads" : "Toplu indirme ekle"}</h3>
-        <p class="muted">${currentLang === "en"
-          ? "Paste one URL per line (up to 100) or load a .txt file."
-          : "Her satıra bir bağlantı yapıştır (en fazla 100) veya .txt dosyası seç."}</p>
+        <div class="modal-heading">
+          <h3 id="modalTitle">${currentLang === "en" ? "Batch download" : "Toplu indirme"}</h3>
+          <p class="muted">${currentLang === "en"
+            ? "Paste one link per line (up to 100) or load a .txt file."
+            : "Her satıra bir bağlantı yapıştır (en fazla 100) veya bir .txt dosyası seç."}</p>
+        </div>
         <div class="field">
-          <label>Bağlantılar (URL listesi)</label>
+          <label>Bağlantılar</label>
           <textarea id="batchUrls" class="batch-textarea" spellcheck="false"
-                    placeholder="https://ornek.com/dosya1.zip&#10;https://ornek.com/dosya2.pdf&#10;https://www.youtube.com/watch?v=..."></textarea>
+                    placeholder="https://ornek.com/dosya1.zip&#10;https://ornek.com/dosya2.pdf"></textarea>
         </div>
         <div class="field">
           <input id="batchFile" type="file" accept=".txt,text/plain">
         </div>
         <div class="batch-grid">
           <div class="field">
-            <label>Tür / Mod</label>
+            <label>Tür</label>
             <select id="batchMode">
               <option value="auto" selected>Otomatik algıla</option>
-              <option value="file">Doğrudan dosya</option>
+              <option value="file">Dosya</option>
               <option value="video">Video (MP4)</option>
               <option value="audio">Müzik (MP3)</option>
             </select>
           </div>
           <div class="field">
-            <label>Bağlantı sayısı (dosya)</label>
+            <label>Bağlantı sayısı</label>
             <select id="batchSegments">
               <option value="0" selected>Otomatik</option>
               <option value="4">4 bağlantı</option>
@@ -1637,14 +1657,14 @@
           </div>
         </div>
         <div class="field">
-          <label>Kayıt klasörü (isteğe bağlı)</label>
+          <label>Kayıt klasörü <span class="muted">(isteğe bağlı)</span></label>
           <div class="dir-row">
-            <input id="batchSaveDir" type="text" spellcheck="false" placeholder="Ayarlardaki varsayılan klasör kullanılır">
+            <input id="batchSaveDir" type="text" spellcheck="false" placeholder="Ayarlardaki klasör kullanılır">
             <button type="button" class="btn ghost small" id="batchPickDir">Gözat…</button>
           </div>
         </div>
         <div class="modal-actions">
-          <button type="button" class="btn primary wide" id="batchSubmit">Tümünü kuyruğa ekle</button>
+          <button type="button" class="btn primary wide" id="batchSubmit">Tümünü indir</button>
         </div>
       </div>`;
   }
@@ -1672,7 +1692,7 @@
       await refreshJobs();
     } catch (error) {
       toast(error.message, "err");
-      if (btn) { btn.disabled = false; btn.textContent = "Tümünü kuyruğa ekle"; }
+      if (btn) { btn.disabled = false; btn.textContent = "Tümünü indir"; }
     }
   }
 
@@ -1685,8 +1705,10 @@
       const data = await api(`/api/jobs/${job.id}/checksum`);
       modalBody.innerHTML = `
         <div class="settings">
-          <h3 id="modalTitle">Dosya Doğrulama</h3>
-          <p class="muted"><strong>${esc(data.filename)}</strong> · ${fmtBytes(data.size)}</p>
+          <div class="modal-heading">
+            <h3 id="modalTitle">Dosya doğrulama</h3>
+            <p class="muted"><strong>${esc(data.filename)}</strong> · ${fmtBytes(data.size)}</p>
+          </div>
           <div class="field">
             <div class="hash-row"><label>SHA-256</label><button type="button" class="linkbtn" data-copy-hash="${esc(data.sha256)}">Kopyala</button></div>
             <div class="hash-box" id="hashSha256">${esc(data.sha256)}</div>
@@ -1696,8 +1718,8 @@
             <div class="hash-box" id="hashMd5">${esc(data.md5)}</div>
           </div>
           <div class="field">
-            <label>Beklenen özetle karşılaştır (isteğe bağlı)</label>
-            <input id="hashCompareInput" type="text" spellcheck="false" placeholder="SHA-256 veya MD5 yapıştır…">
+            <label>Dosyanın bozulmadığını kontrol et</label>
+            <input id="hashCompareInput" type="text" spellcheck="false" placeholder="Beklenen SHA-256 veya MD5 değerini yapıştır…">
             <p id="hashCompareResult" class="hint-small"></p>
           </div>
         </div>`;
@@ -1786,7 +1808,19 @@
     }
     const speedEl = $("#totalSpeed");
     if (speedEl) {
-      speedEl.textContent = totalSpeed > 0 ? `↓ ${fmtSpeed(totalSpeed)}` : "↓ 0 B/sn";
+      speedEl.textContent = totalSpeed > 0 ? fmtSpeed(totalSpeed) : "0 B/sn";
+    }
+    const summaryEl = $("#managerSummary");
+    if (summaryEl) {
+      if (currentLang === "en") {
+        summaryEl.textContent = jobs.length
+          ? `${jobs.length} downloads · ${counts.active ? `${counts.active} downloading` : "none active"}`
+          : "Everything you download in one place";
+      } else {
+        summaryEl.textContent = jobs.length
+          ? `${jobs.length} indirme · ${counts.active ? `${counts.active} indiriliyor` : "şu an aktif indirme yok"}`
+          : "Tüm indirmelerin tek yerde";
+      }
     }
     updateSparkline(totalSpeed);
   }
@@ -1803,6 +1837,9 @@
       return hay.includes(query);
     }));
 
+    const countEl = $("#jobsCount");
+    if (countEl) countEl.textContent = String(filtered.length);
+
     const signature = JSON.stringify([
       currentCategory,
       jobsSort,
@@ -1815,16 +1852,23 @@
     const emptyEl = $("#jobsEmpty");
     if (emptyEl) {
       emptyEl.hidden = filtered.length > 0;
-      if (jobs.length > 0 && filtered.length === 0) {
-        emptyEl.textContent = "Bu filtreye uyan indirme bulunamadı.";
+      const filteredOut = jobs.length > 0 && filtered.length === 0;
+      const titleEl = $("#jobsEmptyTitle");
+      const textEl = $("#jobsEmptyText");
+      const emptyActions = emptyEl.querySelector(".empty-actions");
+      if (filteredOut) {
+        if (titleEl) titleEl.textContent = "Eşleşen indirme yok";
+        if (textEl) textEl.textContent = "Arama kelimesini veya kategori filtresini değiştirmeyi dene.";
+        if (emptyActions) emptyActions.hidden = true;
       } else {
-        emptyEl.textContent = "Henüz indirme yok. Yukarıya bir bağlantı yapıştır veya Video Ara sekmesinden ekle.";
+        if (titleEl) titleEl.textContent = "Henüz indirme yok";
+        if (textEl) textEl.textContent = "Yukarıdaki alana bir bağlantı yapıştır ya da video araması yap.";
+        if (emptyActions) emptyActions.hidden = false;
       }
     }
     jobsEl.innerHTML = filtered.map((job) => {
       const active = ACTIVE_STATES.has(job.status);
       const cat = jobCategory(job);
-      const catTag = CATEGORY_SHORT[cat] || "FILE";
       const statusClass = ["done", "error", "cancelled", "processing"].includes(job.status)
         ? job.status
         : "";
@@ -1834,59 +1878,76 @@
       if (job.mode === "file" && job.status === "cancelling") statusLabel = "Durduruluyor";
       const meta = [`<span>${esc(jobModeLabel(job))}</span>`];
 
-      if (job.status === "downloading" && job.speed) meta.push(`<span>${fmtSpeed(job.speed)}</span>`);
+      if (job.status === "downloading" && job.speed) meta.push(`<span class="speed">${fmtSpeed(job.speed)}</span>`);
       if (job.status === "downloading" && job.eta) meta.push(`<span>${fmtEta(job.eta)} kaldı</span>`);
       if (job.size) meta.push(`<span>${fmtBytes(job.size)}</span>`);
       if (job.index && job.count) meta.push(`<span>${job.index}/${job.count}</span>`);
       meta.push(`<span class="pct">%${Math.round(percent)}</span>`);
+      if (job.status === "done" && job.filename) {
+        meta.push(`<span class="job-file" title="${esc(job.filename)}">${esc(job.filename)}</span>`);
+      }
 
       const segHtml = job.status === "downloading" && Array.isArray(job.segments_pct) && job.segments_pct.length > 1
-        ? `<div class="seg-strip" title="${job.segments_pct.length} aktif bağlantı segmenti">${job.segments_pct
+        ? `<div class="seg-strip" title="${job.segments_pct.length} bağlantı parçası">${job.segments_pct
             .map((p) => `<span class="seg-cell"><i style="width:${Math.max(0, Math.min(100, Number(p) || 0))}%"></i></span>`)
             .join("")}</div>`
         : "";
 
       const actions = [];
+      const more = [];
+      const copyBtn = `<button type="button" class="plain-act" data-act="copy" data-id="${job.id}">Bağlantıyı kopyala</button>`;
+      const removeBtn = `<button type="button" class="plain-act" data-act="remove" data-id="${job.id}">Listeden kaldır</button>`;
+      const deleteBtn = (label) => `<button type="button" class="plain-act danger" data-act="delete-disk" data-id="${job.id}">${label}</button>`;
+
       if (active) {
         const cancelLabel = job.mode === "file" ? "Durdur" : "İptal";
         actions.push(`<button type="button" class="iconbtn danger" data-act="cancel" data-id="${job.id}">${cancelLabel}</button>`);
-        actions.push(`<button type="button" class="iconbtn" data-act="copy" data-id="${job.id}">Linki kopyala</button>`);
-      } else {
-        if (job.status === "done") {
-          if (isPlayableJob(job)) {
-            actions.push(`<button type="button" class="iconbtn" data-act="play" data-id="${job.id}">Oynat</button>`);
-          }
-          actions.push(`<button type="button" class="iconbtn" data-act="open" data-id="${job.id}">Aç</button>`);
-          actions.push(`<button type="button" class="iconbtn" data-act="reveal" data-id="${job.id}">Klasörde göster</button>`);
-          actions.push(`<button type="button" class="iconbtn" data-act="checksum" data-id="${job.id}">SHA-256</button>`);
-        } else if (["cancelled", "error"].includes(job.status)) {
-          actions.push(`<button type="button" class="iconbtn" data-act="resume" data-id="${job.id}">Devam ettir</button>`);
+        more.push(copyBtn);
+        more.push(removeBtn);
+      } else if (job.status === "done") {
+        if (isPlayableJob(job)) {
+          actions.push(`<button type="button" class="iconbtn" data-act="play" data-id="${job.id}">Oynat</button>`);
         }
-        actions.push(`<button type="button" class="iconbtn" data-act="copy" data-id="${job.id}">Linki kopyala</button>`);
-        actions.push(`<button type="button" class="iconbtn" data-act="remove" data-id="${job.id}">Kaldır</button>`);
-        actions.push(`<button type="button" class="iconbtn danger" data-act="delete-disk" data-id="${job.id}">${job.status === "done" ? "Diskten sil" : "Parçaları sil"}</button>`);
+        actions.push(`<button type="button" class="iconbtn accent" data-act="open" data-id="${job.id}">Aç</button>`);
+        more.push(`<button type="button" class="plain-act" data-act="reveal" data-id="${job.id}">Klasörde göster</button>`);
+        more.push(copyBtn);
+        more.push(`<button type="button" class="plain-act" data-act="checksum" data-id="${job.id}">Dosya doğrulama</button>`);
+        more.push(removeBtn);
+        more.push(deleteBtn("Diskten sil"));
+      } else if (["cancelled", "error"].includes(job.status)) {
+        actions.push(`<button type="button" class="iconbtn accent" data-act="resume" data-id="${job.id}">Devam ettir</button>`);
+        more.push(copyBtn);
+        more.push(removeBtn);
+        more.push(deleteBtn("Kalan parçaları sil"));
+      } else {
+        more.push(copyBtn);
+        more.push(removeBtn);
       }
 
+      const moreHtml = more.length
+        ? `<details class="more">
+             <summary class="iconbtn more-toggle" title="Diğer işlemler" aria-label="Diğer işlemler">
+               <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
+             </summary>
+             <div class="more-menu">${more.join("")}</div>
+           </details>`
+        : "";
+
       return `
-        <div class="job ${statusClass}">
-          <div class="job-head">
-            <div class="job-title-wrap">
-              <span class="cat-pill ${esc(cat)}">${catTag}</span>
+        <article class="job ${statusClass}" role="listitem">
+          <div class="job-icon ${esc(cat)}" aria-hidden="true">${CATEGORY_ICONS[cat] || CATEGORY_ICONS.other}</div>
+          <div class="job-main">
+            <div class="job-head">
               <div class="job-title" title="${esc(job.title)}">${esc(job.title)}</div>
+              <div class="job-right"><span class="badge ${statusClass}">${statusLabel}</span></div>
             </div>
-            <div class="job-right">
-              <span class="badge ${statusClass}">${statusLabel}</span>
-            </div>
+            <div class="progress"><i style="width:${percent}%"></i></div>
+            ${segHtml}
+            <div class="job-meta">${meta.join("")}</div>
+            ${job.error ? `<div class="job-error">${esc(job.error)}</div>` : ""}
           </div>
-          <div class="progress"><i style="width:${percent}%"></i></div>
-          ${segHtml}
-          <div class="job-meta">${meta.join("")}</div>
-          ${job.status === "done" && job.filename
-            ? `<div class="job-file" title="${esc(job.filename)}">${esc(job.filename)}</div>`
-            : ""}
-          ${job.error ? `<div class="job-error">${esc(job.error)}</div>` : ""}
-          <div class="job-actions">${actions.join("")}</div>
-        </div>`;
+          <div class="job-actions">${actions.join("")}${moreHtml}</div>
+        </article>`;
     }).join("");
   }
 
@@ -1936,8 +1997,8 @@
     const size = info.size ? fmtBytes(info.size) : "Boyut bilinmiyor";
     const type = String(info.content_type || "").split(";")[0].trim() || "Tür bilinmiyor";
     const range = info.resumable
-      ? `<span class="file-pill ok">Devam ettirilebilir</span>`
-      : `<span class="file-pill warn">Tek akış</span>`;
+      ? `<span class="file-pill ok">Kaldığı yerden devam eder</span>`
+      : `<span class="file-pill warn">Baştan indirilir</span>`;
     fileInfoEl.innerHTML = `
       <div class="file-info-main">
         <strong title="${esc(info.filename)}">${esc(info.filename || "dosya")}</strong>
@@ -2174,7 +2235,7 @@
     applyView(route.view, { scroll: false, updateHash: false });
   });
 
-  linkProbeBtn.addEventListener("click", () => probeFile());
+  if (linkProbeBtn) linkProbeBtn.addEventListener("click", () => probeFile());
   const linkPasteBtn = $("#linkPasteBtn");
   if (linkPasteBtn) {
     linkPasteBtn.addEventListener("click", async () => {
@@ -2201,8 +2262,26 @@
       }
     }
   });
-  linkRefererInput.addEventListener("change", () => {
-    if (fileProbe.url) probeFile({ silent: true });
+  if (linkRefererInput) {
+    linkRefererInput.addEventListener("change", () => {
+      if (fileProbe.url) probeFile({ silent: true });
+    });
+  }
+
+  const emptyFocusLink = $("#emptyFocusLink");
+  if (emptyFocusLink) {
+    emptyFocusLink.addEventListener("click", () => {
+      if (linkUrlInput) {
+        linkUrlInput.focus();
+        linkUrlInput.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    });
+  }
+
+  document.addEventListener("click", (event) => {
+    $$("details.more[open]").forEach((menu) => {
+      if (!menu.contains(event.target)) menu.open = false;
+    });
   });
 
   $("#openExtension").addEventListener("click", openExtensionFolder);
@@ -2632,21 +2711,24 @@
 
   $("#openFolder").addEventListener("click", openDownloadFolder);
 
-  $("#updateBtn").addEventListener("click", async (event) => {
-    const button = event.currentTarget;
-    const original = button.textContent;
-    button.disabled = true;
-    button.textContent = "Güncelleniyor…";
-    try {
-      await api("/api/update", { method: "POST" });
-      toast("Video motoru güncellendi. Uygulamayı yeniden başlat.", "ok");
-    } catch (error) {
-      toast(error.message, "err");
-    } finally {
-      button.disabled = false;
-      button.textContent = original;
-    }
-  });
+  const updateBtn = $("#updateBtn");
+  if (updateBtn) {
+    updateBtn.addEventListener("click", async (event) => {
+      const button = event.currentTarget;
+      const original = button.textContent;
+      button.disabled = true;
+      button.textContent = "Güncelleniyor…";
+      try {
+        await api("/api/update", { method: "POST" });
+        toast("Video motoru güncellendi. Uygulamayı yeniden başlat.", "ok");
+      } catch (error) {
+        toast(error.message, "err");
+      } finally {
+        button.disabled = false;
+        button.textContent = original;
+      }
+    });
+  }
 
   themeToggle.addEventListener("click", () => {
     applyTheme(currentTheme() === "dark" ? "light" : "dark", true);

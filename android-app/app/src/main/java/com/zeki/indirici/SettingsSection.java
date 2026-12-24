@@ -226,7 +226,7 @@ public final class SettingsSection {
             tvEngineVersion.setText(R.string.settings_engine_ready);
             refreshVersion();
         } else {
-            tvEngineVersion.setText("Hata: " + error);
+            tvEngineVersion.setText("Şu an kullanılamıyor");
         }
     }
 

@@ -124,7 +124,7 @@ async function checkApp() {
     const data = await response.json();
     status.className = "status ok";
     status.textContent = data.ffmpeg
-      ? `Bağlı · v${data.version || "1.5.1"}`
+      ? `Bağlı · v${data.version || "1.6.0"}`
       : "Bağlı · FFmpeg bulunamadı";
     return true;
   } catch {

@@ -37,7 +37,6 @@ public final class VideoSection {
     private final Spinner spQuality;
     private final MaterialButton btnDownload;
     private final MaterialButton btnCancel;
-    private final MaterialButton btnUpdate;
     private final LinearProgressIndicator progress;
     private final TextView tvStatus;
     private final TextView tvLast;
@@ -57,7 +56,6 @@ public final class VideoSection {
         spQuality = root.findViewById(R.id.spQuality);
         btnDownload = root.findViewById(R.id.btnDownload);
         btnCancel = root.findViewById(R.id.btnCancel);
-        btnUpdate = root.findViewById(R.id.btnUpdate);
         progress = root.findViewById(R.id.progress);
         tvStatus = root.findViewById(R.id.tvStatus);
         tvLast = root.findViewById(R.id.tvLast);
@@ -72,7 +70,6 @@ public final class VideoSection {
         btnPaste.setOnClickListener(v -> pasteFromClipboard());
         btnOpenFolder.setOnClickListener(
                 v -> activity.showSection(MainActivity.SECTION_DOWNLOADS));
-        btnUpdate.setOnClickListener(v -> updateEngine());
 
         SharedPreferences prefs = prefs();
         boolean audio = prefs.getBoolean("default_audio", false);
@@ -122,7 +119,7 @@ public final class VideoSection {
             btnDownload.setEnabled(!engine.isDownloading());
         } else {
             tvStatus.setTextColor(ContextCompat.getColor(activity, R.color.danger));
-            tvStatus.setText("İndirme motoru başlatılamadı: " + error);
+            tvStatus.setText("İndirici hazırlanamadı. Uygulamayı yeniden açmayı dene.");
             btnDownload.setEnabled(false);
         }
     }
@@ -240,20 +237,6 @@ public final class VideoSection {
     private void cancelDownload() {
         engine.cancel();
         tvStatus.setText("İptal ediliyor…");
-    }
-
-    private void updateEngine() {
-        btnUpdate.setEnabled(false);
-        tvStatus.setTextColor(ContextCompat.getColor(activity, R.color.text_dim));
-        tvStatus.setText("Motor güncelleniyor…");
-        engine.update(message -> {
-            if (activity.isFinishing() || activity.isDestroyed()) {
-                return;
-            }
-            btnUpdate.setEnabled(true);
-            tvStatus.setText(message);
-            toast(message);
-        });
     }
 
     private void pasteFromClipboard() {

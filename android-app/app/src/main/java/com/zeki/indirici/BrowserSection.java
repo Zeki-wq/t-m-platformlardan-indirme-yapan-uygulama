@@ -913,26 +913,16 @@ public final class BrowserSection {
 
     private static String mediaTag(String url) {
         String low = url.toLowerCase(Locale.ROOT);
-        if (low.contains(".m3u8")) {
-            return "[HLS] ";
-        }
-        if (low.contains(".mpd")) {
-            return "[DASH] ";
-        }
-        if (low.contains(".mp4") || low.contains(".m4v") || low.contains(".mov")) {
-            return "[MP4] ";
-        }
-        if (low.contains(".webm")) {
-            return "[WEBM] ";
-        }
-        if (low.contains(".mkv")) {
-            return "[MKV] ";
+        if (low.contains(".m3u8") || low.contains(".mpd")
+                || low.contains(".mp4") || low.contains(".m4v") || low.contains(".mov")
+                || low.contains(".webm") || low.contains(".mkv")) {
+            return "Video · ";
         }
         if (low.contains(".mp3") || low.contains(".m4a") || low.contains(".aac")
                 || low.contains(".flac") || low.contains(".ogg") || low.contains(".wav")) {
-            return "[SES] ";
+            return "Ses · ";
         }
-        return "[MEDYA] ";
+        return "Medya · ";
     }
 
     private void scanMedia(boolean notifyIfNone) {

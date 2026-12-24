@@ -243,7 +243,7 @@ public final class DownloadEngine {
             try {
                 YoutubeDL.getInstance().updateYoutubeDL(
                         appContext, YoutubeDL.UpdateChannel._STABLE);
-                message = "Motor güncellendi.";
+                message = "Video indirici güncellendi.";
             } catch (Throwable t) {
                 Log.e(TAG, "yt-dlp güncellenemedi", t);
                 message = "Güncelleme başarısız: " + friendly(t);
@@ -458,7 +458,7 @@ public final class DownloadEngine {
         String low = clean.toLowerCase(Locale.ROOT);
 
         if (low.contains("cloudflare") || low.contains("anti-bot") || low.contains("impersonate")) {
-            return "Bu site anti-bot koruması kullanıyor. Videoyu Crow Tarayıcı'da açıp oynatarak yakalanan doğrudan akışı (.m3u8/.mp4) indirmeyi dene.";
+            return "Bu site otomatik indirmeyi engelliyor. Videoyu tarayıcıda açıp oynat, ardından indirmeyi tekrar dene.";
         }
         if (low.contains("unsupported url")) {
             return "Bu site veya link desteklenmiyor.";
@@ -467,7 +467,7 @@ public final class DownloadEngine {
             return "İndirme iptal edildi.";
         }
         if (low.contains("login") || low.contains("cookies") || low.contains("sign in")) {
-            return "Bu içerik giriş gerektiriyor (özel ya da yaş kısıtlı). Tarayıcıda giriş yapıp çerezleri aktarmayı dene.";
+            return "Bu içerik için giriş yapman gerekiyor. Tarayıcıda o siteye giriş yap, sonra tekrar dene.";
         }
         if (low.contains("unable to obtain file audio codec") || low.contains("no audio")) {
             return "Bu videoda ses parçası yok (bazı Instagram reels'leri sessizdir). Videoyu MP4 olarak indirebilirsin.";
