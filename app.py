@@ -2196,6 +2196,7 @@ def fetch_latest_release_info() -> dict:
         raise RuntimeError("GitHub'a ulaşılamadı")
 
     candidates: dict[tuple[int, int, int, int], dict] = {}
+    desktop_candidates: dict[tuple[int, int, int, int], dict] = {}
 
     for release in releases if isinstance(releases, list) else []:
         if not isinstance(release, dict) or release.get("draft") or release.get("prerelease"):
@@ -2213,7 +2214,7 @@ def fetch_latest_release_info() -> dict:
                         "url": str(asset.get("browser_download_url") or ""),
                     }
                 )
-        candidates[version] = {
+        entry = {
             "tag": tag,
             "url": str(release.get("html_url") or f"{GITHUB_URL}/releases"),
             "name": str(release.get("name") or tag),
@@ -2222,15 +2223,19 @@ def fetch_latest_release_info() -> dict:
             "assets": assets,
             "is_release": True,
         }
+        candidates[version] = entry
+        if not tag.lower().startswith("android-"):
+            desktop_candidates[version] = entry
 
     for tag_item in tags if isinstance(tags, list) else []:
         name = tag_item.get("name") if isinstance(tag_item, dict) else str(tag_item)
         version = parse_version(name)
         if not version:
             continue
-        if version in candidates:
+        is_android = str(name or "").lower().startswith("android-")
+        if version in candidates and (is_android or version in desktop_candidates):
             continue
-        candidates[version] = {
+        entry = {
             "tag": str(name or ""),
             "url": f"{GITHUB_URL}/releases",
             "name": str(name or ""),
@@ -2239,20 +2244,27 @@ def fetch_latest_release_info() -> dict:
             "assets": [],
             "is_release": False,
         }
+        candidates.setdefault(version, entry)
+        if not is_android:
+            desktop_candidates.setdefault(version, entry)
 
     if not candidates:
         raise RuntimeError("Sürüm bilgisi bulunamadı")
 
-    best_version = max(candidates)
-    best = candidates[best_version]
+    # Masaüstü istemcisi öncelikle Windows (android- olmayan) sürümlerini karşılaştırır.
+    chosen = desktop_candidates or candidates
+    best_version = max(chosen)
+    best = chosen[best_version]
     current_version = parse_version(APP_VERSION) or (0, 0, 0, 0)
     current_text = _version_text(current_version)
     latest_text = _version_text(best_version)
     download_url = best["url"]
-    for asset in best.get("assets") or []:
-        lower = asset["name"].lower()
-        if lower.endswith(".exe") or lower.endswith(".apk"):
-            download_url = asset["url"]
+    for wanted in (".exe", ".msi", ".apk"):
+        for asset in best.get("assets") or []:
+            if asset["name"].lower().endswith(wanted):
+                download_url = asset["url"]
+                break
+        if download_url != best["url"]:
             break
     return {
         "current": current_text,
