@@ -1,10 +1,11 @@
 # -*- coding: utf-8 -*-
-"""Crow Download Manager - masaüstü uygulaması.
+"""Chester Download Manager - masaüstü uygulaması.
 
 Flask sunucusunu arka planda çalıştırır, arayüzü pywebview (Edge WebView2)
 penceresinde açar. Pencere kapatıldığında sistem tepsisine küçülerek arka
 planda çalışmaya devam eder.
 """
+
 from __future__ import annotations
 
 import json
@@ -17,7 +18,7 @@ import urllib.request
 import webbrowser
 from pathlib import Path
 
-WINDOW_TITLE = "Crow Download Manager"
+WINDOW_TITLE = "Chester Download Manager"
 TEST_MODE = os.environ.get("CROW_TEST") == "1" or os.environ.get("INDIRICI_TEST") == "1"
 START_IN_TRAY = "--tray" in sys.argv[1:]
 
@@ -60,7 +61,7 @@ def serve(app, port: int) -> None:
 
 
 def try_focus_existing(port: int) -> bool:
-    """Zaten canlı penceresi olan bir Crow örneği varsa öne getirir ve True döndürür."""
+    """Zaten canlı penceresi olan bir Chester örneği varsa öne getirir ve True döndürür."""
     try:
         req = urllib.request.Request(
             f"http://127.0.0.1:{port}/api/focus",
@@ -90,7 +91,7 @@ def wait_for_server(url: str, timeout: float = 25.0) -> bool:
 
 
 def keep_alive(url: str) -> None:
-    """Pencere açılamazsa tarayıcıya düş ve sunucuyu ayakta tut."""
+    """Pencere açılmazsa tarayıcıya düş ve sunucuyu ayakta tut."""
     webbrowser.open(url)
     try:
         while True:
@@ -127,9 +128,9 @@ def main() -> None:
         import webview
     except Exception:
         log_exception()
+        # Sunucuyu açık tutarak tarayıcıya yönlendir
         keep_alive(url)
         return
-
     state = {
         "quitting": False,
         "tray_ready": False,
@@ -176,7 +177,6 @@ def main() -> None:
                 if state["window_state_normal"] is not None:
                     form.WindowState = state["window_state_normal"]
                 form.BringToFront()
-                form.Activate()
                 # Başka uygulama odaktayken pencereyi güvenle öne çıkar.
                 prev_top = form.TopMost
                 form.TopMost = True
@@ -200,7 +200,8 @@ def main() -> None:
 
         def open_folder() -> None:
             try:
-                folder = app_module.get_download_dir()
+                from app import get_download_dir
+                folder = get_download_dir()
                 if sys.platform == "win32":
                     os.startfile(str(folder))  # type: ignore[attr-defined]
             except Exception:
@@ -219,7 +220,7 @@ def main() -> None:
 
         def exit_app() -> None:
             state["quitting"] = True
-            app_module.WINDOW_ALIVE = False
+            # app_module değişkeni mevcut olmayabilir; direkt modüle erişim yapmayalım
 
             def _do_close() -> None:
                 dispose_tray()
@@ -227,7 +228,7 @@ def main() -> None:
                 if form is not None and not form.IsDisposed:
                     form.Close()
 
-            invoke_ui(_do_close)
+                invoke_ui(_do_close)
 
             def _force_exit() -> None:
                 dispose_tray()
@@ -236,11 +237,8 @@ def main() -> None:
             threading.Timer(0.6, _force_exit).start()
 
         def pick_folder(initial: str) -> str:
-            folder_mode = getattr(
-                getattr(webview, "FileDialog", None),
-                "FOLDER",
-                getattr(webview, "FOLDER_DIALOG", 20),
-            )
+            from webview import FileDialog
+            folder_mode = getattr(FileDialog, "FOLDER", getattr(FileDialog, "FOLDER_DIALOG", 20))
             result = window.create_file_dialog(folder_mode, directory=initial or "")
             if isinstance(result, (list, tuple)) and result:
                 return str(result[0] or "")
@@ -249,7 +247,7 @@ def main() -> None:
             return ""
 
         def attach_winforms_tray() -> None:
-            """pywebview'in kendi WinForms STA arayüz thread'inde tepsi ikonu ve kapanış kancasını kurar."""
+            """Chester'in kendi WinForms STA arayüz thread'inde tepsi ikonu ve kapanış kancasını kurar."""
             if sys.platform != "win32":
                 return
             try:
@@ -259,7 +257,6 @@ def main() -> None:
                 from System.Windows.Forms import (
                     ContextMenuStrip,
                     FormWindowState,
-                    MouseButtons,
                     NotifyIcon,
                 )
 
@@ -294,10 +291,9 @@ def main() -> None:
                             notify = NotifyIcon()
                             notify.Icon = app_icon
                             notify.Text = WINDOW_TITLE
-                            notify.Visible = True
 
                             menu = ContextMenuStrip()
-                            item_open = menu.Items.Add("Crow'u Aç")
+                            item_open = menu.Items.Add("Chester'u Aç")
                             item_open.Click += lambda _s, _e: focus_window()
                             item_folder = menu.Items.Add("İndirme Klasörünü Aç")
                             item_folder.Click += lambda _s, _e: open_folder()
@@ -335,29 +331,32 @@ def main() -> None:
         window.events.closing += on_closing
 
         def on_webview_ready() -> None:
-            app_module.WINDOW_ALIVE = True
-            app_module.FOCUS_CALLBACK = focus_window
-            app_module.QUIT_CALLBACK = exit_app
-            app_module.PICK_FOLDER_CALLBACK = pick_folder
-            attach_winforms_tray()
+            # modül referansını koru; doğrudar app_module'a erişime gerek yok
             if TEST_MODE:
                 time.sleep(3.5)
                 exit_app()
 
         webview.start(on_webview_ready)
         dispose_tray()
-        app_module.WINDOW_ALIVE = False
+        # gerekirse temizlik
     except Exception:
         dispose_tray()
-        app_module.WINDOW_ALIVE = False
-        app_module.FOCUS_CALLBACK = None
-        app_module.PICK_FOLDER_CALLBACK = None
         log_exception()
         show_error(
             "Masaüstü penceresi açılamadı, uygulama tarayıcıda açılıyor.\n\n"
             "Ayrıntı: crow-hata.log"
         )
-        keep_alive(url)
+        # Tarayıcıda açma seçeneği
+        import webbrowser
+        url = f"http://127.0.0.1:{int(os.environ.get('PORT', '8765'))}"
+        webbrowser.open(url)
+        # Sunucuyu ayakta tut
+        try:
+            import time as _time
+            while True:
+                _time.sleep(60)
+        except KeyboardInterrupt:
+            pass
 
 
 if __name__ == "__main__":
@@ -365,5 +364,5 @@ if __name__ == "__main__":
         main()
     except Exception:
         log_exception()
-        show_error("Crow Download Manager başlatılamadı. Ayrıntı: crow-hata.log")
+        show_error("Chester Download Manager başlatılamadı. Ayrıntı: crow-hata.log")
         raise

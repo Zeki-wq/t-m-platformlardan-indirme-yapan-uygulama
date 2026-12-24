@@ -1,4 +1,4 @@
-# Crow Download Manager — Android
+# Chester Download Manager — Android
 
 Uygulama içi **Chromium/WebView** tarayıcısı olan mobil indirme yöneticisi. Chrome eklentisi yoktur; tarayıcı uygulamanın kendisindedir.
 
@@ -8,7 +8,7 @@ Uygulama içi **Chromium/WebView** tarayıcısı olan mobil indirme yöneticisi.
 - **Video:** link yapıştır, MP4/MP3 ve kalite seç, indir, iptal et.
 - **Tarayıcı:** sekmeler, adres çubuğu, geri/ileri/yenile, medya algılama, indirme yakalama, çerez aktarma, masaüstü sitesi.
 - **İndirilenler:** `Download/Crow` (ve eski `Download/Indirici`) dosyalarını listele, aç.
-- **Ayarlar:** yt-dlp güncelleme, depolama, ana sayfa, çerez kullanımı, varsayılan kalite.
+- **Ayarlar:** uygulama güncelleme kontrolü, yt-dlp güncelleme, depolama, ana sayfa, çerez kullanımı, varsayılan kalite.
 
 ## Gerekenler
 

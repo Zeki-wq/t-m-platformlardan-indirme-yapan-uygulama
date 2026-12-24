@@ -1,4 +1,4 @@
-/* Crow Download Manager - arayüz mantığı */
+/* Chester Download Manager - arayüz mantığı */
 (() => {
   "use strict";
 
@@ -47,6 +47,7 @@
   let incomingContext = { url: "", referer: "", origin: "", user_agent: "", cookies: "", title: "" };
   let lastAutoName = "";
   let fileProbe = { url: "", info: null, seq: 0 };
+  let updateInfo = null;
 
   const THEME_KEY = "crow-theme";
   const LANG_KEY = "crow-lang";
@@ -462,6 +463,140 @@
       pill.classList.add("err");
       text.textContent = "Sunucu kapalı";
       pill.title = "Uygulama sunucusuna ulaşılamadı.";
+    }
+  }
+
+  /* --------------------------- uygulama güncellemesi --------------------------- */
+  function versionLabel(value) {
+    const text = String(value || "").trim().replace(/^v/i, "");
+    return text ? `v${text}` : "";
+  }
+
+  function renderUpdateBanner(info) {
+    const banner = $("#updateBanner");
+    const text = $("#updateBannerText");
+    if (!banner || !text) return;
+    if (info && info.has_update) {
+      text.textContent = `Yeni sürüm: ${versionLabel(info.latest)}`;
+      banner.hidden = false;
+    } else {
+      banner.hidden = true;
+    }
+  }
+
+  async function checkForAppUpdate(force = false) {
+    const data = await api(`/api/update/check${force ? "?force=1" : ""}`);
+    updateInfo = data;
+    renderUpdateBanner(data);
+    return data;
+  }
+
+  function updateSettingsSummary() {
+    const result = $("#settingsUpdateResult");
+    const button = $("#checkAppUpdate");
+    if (!result || !updateInfo) return;
+    if (updateInfo.error) {
+      result.textContent = updateInfo.error;
+      result.className = "hint-small err";
+    } else if (updateInfo.has_update) {
+      result.innerHTML = `Yeni sürüm mevcut: <b>${esc(versionLabel(updateInfo.latest))}</b> · <button type="button" class="linkbtn" data-open-url="${esc(updateInfo.url)}">İndirmeyi aç</button>`;
+      result.className = "hint-small ok";
+    } else {
+      result.textContent = `Güncelsiniz (${versionLabel(updateInfo.current)}).`;
+      result.className = "hint-small ok";
+    }
+    if (button) button.disabled = false;
+  }
+
+  async function checkUpdateFromSettings() {
+    const result = $("#settingsUpdateResult");
+    const button = $("#checkAppUpdate");
+    if (result) {
+      result.textContent = "Kontrol ediliyor…";
+      result.className = "hint-small";
+    }
+    if (button) button.disabled = true;
+    try {
+      await checkForAppUpdate(true);
+      if ($("#settingsUpdateResult")) {
+        updateSettingsSummary();
+      } else if (updateInfo && updateInfo.has_update) {
+        toast(`Yeni sürüm mevcut: ${versionLabel(updateInfo.latest)}`, "ok");
+      }
+    } catch (error) {
+      if (result) {
+        result.textContent = error.message;
+        result.className = "hint-small err";
+      }
+      if (button) button.disabled = false;
+    }
+  }
+
+  function renderUpdateModal(info) {
+    const hasUpdate = !!(info && info.has_update);
+    const notes = hasUpdate && info.notes
+      ? `<div class="update-notes">${esc(info.notes)}</div>`
+      : "";
+    const errorHtml = info && info.error
+      ? `<div class="errorbox">${esc(info.error)}</div>`
+      : "";
+    const status = hasUpdate
+      ? `<div class="update-callout">
+           <span class="update-dot" aria-hidden="true"></span>
+           <div>
+             <strong>Yeni sürüm mevcut: ${esc(versionLabel(info.latest))}</strong>
+             <p class="hint-small">Şu an kullandığın sürüm: ${esc(versionLabel(info.current))}</p>
+           </div>
+         </div>`
+      : `<p class="hint-small ${info && info.latest ? "ok" : ""}">${info && info.latest ? `Uygulaman güncel (${esc(versionLabel(info.current))}).` : "Sürüm bilgisi alınamadı."}</p>`;
+    const openButton = hasUpdate && info.url
+      ? `<button type="button" class="btn primary" data-open-url="${esc(info.url)}">Sürüm sayfasını aç</button>`
+      : "";
+    modalBody.innerHTML = `
+      <div class="update-dialog">
+        <h3 id="modalTitle">Uygulama güncellemesi</h3>
+        <div class="update-versions">
+          <span class="badge">Mevcut: ${esc(versionLabel(info && info.current))}</span>
+          ${info && info.latest ? `<span class="badge">Son: ${esc(versionLabel(info.latest))}</span>` : ""}
+        </div>
+        ${errorHtml}
+        ${!errorHtml || (info && info.latest) ? status : ""}
+        ${notes}
+        <div class="modal-actions">
+          ${openButton}
+          <button type="button" class="btn ghost" id="updateRecheck">Yeniden kontrol et</button>
+        </div>
+        <p class="hint-small muted">Güncellemeler GitHub deposundan kontrol edilir: ${esc((info && info.repo_url) || "GitHub")}</p>
+      </div>`;
+  }
+
+  async function openUpdateModal(force = false) {
+    modal = null;
+    modalEl.hidden = false;
+    document.body.classList.add("locked");
+    modalBody.innerHTML = `<div class="modal-loading"><span class="spinner"></span><p>Güncellemeler kontrol ediliyor…</p></div>`;
+    try {
+      const info = await checkForAppUpdate(force);
+      renderUpdateModal(info);
+    } catch (error) {
+      modalBody.innerHTML = `
+        <div class="update-dialog">
+          <h3 id="modalTitle">Uygulama güncellemesi</h3>
+          <div class="errorbox">${esc(error.message)}</div>
+          <div class="modal-actions">
+            <button type="button" class="btn ghost" id="updateRecheck">Yeniden kontrol et</button>
+          </div>
+        </div>`;
+    }
+  }
+
+  async function openUpdateUrl(url) {
+    if (!url) return;
+    try {
+      await api("/api/open-url", { method: "POST", body: JSON.stringify({ url }) });
+      toast("Bağlantı tarayıcıda açıldı.", "ok");
+    } catch (error) {
+      toast(error.message, "err");
     }
   }
 
@@ -1271,6 +1406,17 @@
           Biten indirmeleri 25 saniye sonra listeden kaldır
         </label>
 
+        <div class="update-box" id="settingsUpdateBox">
+          <div class="update-box-head">
+            <div>
+              <strong>Uygulama güncellemesi</strong>
+              <p class="hint-small">Mevcut sürüm: ${esc(versionLabel(settings.version))}</p>
+            </div>
+            <button type="button" class="btn ghost small" id="checkAppUpdate">Kontrol et</button>
+          </div>
+          <p class="hint-small" id="settingsUpdateResult">GitHub üzerindeki son sürüm kontrol edilir.</p>
+        </div>
+
         <div class="modal-actions settings-actions">
           <button type="button" class="btn ghost" id="testCookies">Test et</button>
           <button type="button" class="btn primary" id="saveSettings">Kaydet</button>
@@ -1278,6 +1424,7 @@
         <div id="settingsResult" class="hint-small"></div>
         <p class="hint-small muted">Ayar dosyası: ${esc(settings.config_path || "ayarlar.json")}</p>
       </div>`;
+    updateSettingsSummary();
   }
 
   async function saveSettings(showToast = true) {
@@ -2250,6 +2397,19 @@
       await testCookies();
       return;
     }
+    if (event.target.closest("#checkAppUpdate")) {
+      await checkUpdateFromSettings();
+      return;
+    }
+    if (event.target.closest("#updateRecheck")) {
+      await openUpdateModal(true);
+      return;
+    }
+    const openUrlBtn = event.target.closest("[data-open-url]");
+    if (openUrlBtn) {
+      await openUpdateUrl(openUrlBtn.dataset.openUrl);
+      return;
+    }
     if (!modal) return;
 
     const tabButton = event.target.closest("[data-tab]");
@@ -2505,9 +2665,12 @@
   applyView(initialRoute.view, { scroll: false, updateHash: false });
 
   loadStatus();
+  checkForAppUpdate(false).catch(() => {});
   pollLoop();
   window.setInterval(loadStatus, 60000);
 
+  const updateBanner = $("#updateBanner");
+  if (updateBanner) updateBanner.addEventListener("click", () => openUpdateModal(false));
   $("#settingsBtn").addEventListener("click", openSettings);
   if (location.hash === "#ayarlar") openSettings();
 })();

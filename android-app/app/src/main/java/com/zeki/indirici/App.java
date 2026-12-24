@@ -14,6 +14,6 @@ public class App extends Application {
     @Override
     public void onCreate() {
         super.onCreate();
-        Log.i(TAG, "Crow Download Manager başlatıldı");
+        Log.i(TAG, "Chester Download Manager başlatıldı");
     }
 }

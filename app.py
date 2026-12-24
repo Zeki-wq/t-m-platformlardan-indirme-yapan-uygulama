@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Crow Download Manager - medya ve dosya indirme yöneticisi.
+"""Chester Download Manager - medya ve dosya indirme yöneticisi.
 
 Yerel bir Flask uygulamasıdır; medya için yt-dlp, doğrudan dosyalar için
 segmentli HTTP motoru kullanır.
@@ -41,7 +41,12 @@ from yt_dlp.utils import DownloadCancelled
 
 import downloader
 
-APP_VERSION = "1.4.0"
+APP_VERSION = "1.5.0"
+GITHUB_REPO = "Zeki-wq/t-m-platformlardan-indirme-yapan-uygulama"
+GITHUB_URL = f"https://github.com/{GITHUB_REPO}"
+UPDATE_CACHE_TTL = 600
+_UPDATE_CACHE = {"fetched": 0.0, "data": None}
+_UPDATE_CACHE_LOCK = threading.Lock()
 
 FROZEN = bool(getattr(sys, "frozen", False))
 if FROZEN:
@@ -52,7 +57,7 @@ if FROZEN:
         (folder for folder in (_home / "Downloads", _home / "İndirilenler") if folder.exists()),
         _home,
     )
-    DOWNLOAD_DIR = _downloads / "Crow Download Manager"
+    DOWNLOAD_DIR = _downloads / "Chester Download Manager"
 else:
     BASE_DIR = Path(__file__).resolve().parent
     RESOURCE_DIR = BASE_DIR
@@ -300,7 +305,7 @@ def friendly_error(exc: Exception | str) -> str:
     if "cloudflare" in low or "anti-bot" in low or "impersonate" in low:
         return (
             "Bu site Cloudflare anti-bot koruması kullanıyor; sayfa adresi üzerinden otomatik çekilemez. "
-            "Videoyu tarayıcıda oynatıp Crow eklentisinin yakaladığı doğrudan video akışını (.m3u8/.mp4) "
+            "Videoyu tarayıcıda oynatıp Chester eklentisinin yakaladığı doğrudan video akışını (.m3u8/.mp4) "
             "indirmeyi dene veya korumasız bir kaynak kullan."
         )
     if "sign in to confirm" in low or "not a bot" in low:
@@ -1218,6 +1223,8 @@ def api_status():
 
 def settings_payload() -> dict:
     return {
+        "version": APP_VERSION,
+        "github_url": GITHUB_URL,
         "cookies_from_browser": CONFIG.get("cookies_from_browser") or "",
         "cookies_file": CONFIG.get("cookies_file") or "",
         "auto_clear_done": bool(CONFIG.get("auto_clear_done", False)),
@@ -2140,6 +2147,173 @@ def api_open_extension():
         return jsonify(error=str(exc)), 500
 
 
+def parse_version(value) -> tuple[int, int, int, int] | None:
+    """'v1.5.0', 'android-v1.5.0' gibi etiketlerden sayısal sürüm çıkarır."""
+    match = re.search(r"(\d+(?:\.\d+){1,3})", str(value or ""))
+    if not match:
+        return None
+    parts = [int(part) for part in match.group(1).split(".")]
+    while len(parts) < 4:
+        parts.append(0)
+    return tuple(parts[:4])  # type: ignore[return-value]
+
+
+def _version_text(version: tuple[int, int, int, int]) -> str:
+    parts = list(version)
+    if parts[3] == 0:
+        parts = parts[:3]
+    return ".".join(str(part) for part in parts)
+
+
+def _github_get(url: str):
+    response = requests.get(
+        url,
+        headers={
+            "User-Agent": f"ChesterDownloadManager/{APP_VERSION}",
+            "Accept": "application/vnd.github+json",
+        },
+        timeout=6,
+    )
+    response.raise_for_status()
+    return response.json()
+
+
+def fetch_latest_release_info() -> dict:
+    """GitHub Releases ve etiketlerini tarayıp en yüksek sürümü döndürür."""
+    api_root = f"https://api.github.com/repos/{GITHUB_REPO}"
+    errors: list[str] = []
+    tags = []
+    releases = []
+    try:
+        tags = _github_get(f"{api_root}/tags?per_page=100") or []
+    except Exception as exc:  # noqa: BLE001
+        errors.append(str(exc))
+    try:
+        releases = _github_get(f"{api_root}/releases?per_page=20") or []
+    except Exception as exc:  # noqa: BLE001
+        errors.append(str(exc))
+    if not tags and not releases:
+        raise RuntimeError("GitHub'a ulaşılamadı")
+
+    candidates: dict[tuple[int, int, int, int], dict] = {}
+
+    for release in releases if isinstance(releases, list) else []:
+        if not isinstance(release, dict) or release.get("draft") or release.get("prerelease"):
+            continue
+        tag = str(release.get("tag_name") or "")
+        version = parse_version(tag)
+        if not version:
+            continue
+        assets = []
+        for asset in release.get("assets") or []:
+            if isinstance(asset, dict) and asset.get("browser_download_url"):
+                assets.append(
+                    {
+                        "name": str(asset.get("name") or ""),
+                        "url": str(asset.get("browser_download_url") or ""),
+                    }
+                )
+        candidates[version] = {
+            "tag": tag,
+            "url": str(release.get("html_url") or f"{GITHUB_URL}/releases"),
+            "name": str(release.get("name") or tag),
+            "notes": str(release.get("body") or "")[:1500],
+            "published_at": str(release.get("published_at") or ""),
+            "assets": assets,
+            "is_release": True,
+        }
+
+    for tag_item in tags if isinstance(tags, list) else []:
+        name = tag_item.get("name") if isinstance(tag_item, dict) else str(tag_item)
+        version = parse_version(name)
+        if not version:
+            continue
+        if version in candidates:
+            continue
+        candidates[version] = {
+            "tag": str(name or ""),
+            "url": f"{GITHUB_URL}/releases",
+            "name": str(name or ""),
+            "notes": "",
+            "published_at": "",
+            "assets": [],
+            "is_release": False,
+        }
+
+    if not candidates:
+        raise RuntimeError("Sürüm bilgisi bulunamadı")
+
+    best_version = max(candidates)
+    best = candidates[best_version]
+    current_version = parse_version(APP_VERSION) or (0, 0, 0, 0)
+    current_text = _version_text(current_version)
+    latest_text = _version_text(best_version)
+    download_url = best["url"]
+    for asset in best.get("assets") or []:
+        lower = asset["name"].lower()
+        if lower.endswith(".exe") or lower.endswith(".apk"):
+            download_url = asset["url"]
+            break
+    return {
+        "current": current_text,
+        "latest": latest_text,
+        "latest_tag": best["tag"],
+        "has_update": best_version > current_version,
+        "url": best["url"],
+        "download_url": download_url,
+        "notes": best["notes"],
+        "published_at": best["published_at"],
+        "repo_url": GITHUB_URL,
+        "checked_at": int(time.time()),
+    }
+
+
+def check_app_update(force: bool = False) -> dict:
+    now = time.time()
+    with _UPDATE_CACHE_LOCK:
+        cached = _UPDATE_CACHE.get("data")
+        if not force and cached and now - float(_UPDATE_CACHE.get("fetched") or 0) < UPDATE_CACHE_TTL:
+            return cached
+
+    try:
+        data = fetch_latest_release_info()
+    except Exception as exc:  # noqa: BLE001
+        if cached:
+            stale = dict(cached)
+            stale["stale"] = True
+            return stale
+        return {
+            "current": APP_VERSION,
+            "has_update": False,
+            "error": f"Güncelleme kontrol edilemedi: {exc}",
+            "repo_url": GITHUB_URL,
+        }
+
+    with _UPDATE_CACHE_LOCK:
+        _UPDATE_CACHE["data"] = data
+        _UPDATE_CACHE["fetched"] = now
+    return data
+
+
+@app.get("/api/update/check")
+def api_update_check():
+    force = str(request.args.get("force") or "").lower() in ("1", "true", "yes")
+    return jsonify(check_app_update(force=force))
+
+
+@app.post("/api/open-url")
+def api_open_url():
+    data = request.get_json(silent=True) or {}
+    url = str(data.get("url") or "").strip()
+    if not (url == GITHUB_URL or url.startswith(GITHUB_URL + "/") or url.startswith("https://github.com/")):
+        return jsonify(error="Yalnızca proje bağlantıları açılabilir."), 400
+    try:
+        webbrowser.open(url)
+    except Exception as exc:  # noqa: BLE001
+        return jsonify(error=str(exc)), 500
+    return jsonify(ok=True)
+
+
 @app.post("/api/update")
 def api_update():
     if FROZEN:
@@ -2194,7 +2368,7 @@ def main() -> None:
     port = pick_port(int(os.environ.get("PORT", "8765")))
     url = f"http://127.0.0.1:{port}"
     print("=" * 58)
-    print("  Crow Download Manager")
+    print("  Chester Download Manager")
     print(f"  Adres   : {url}")
     print(f"  Klasör  : {DOWNLOAD_DIR}")
     print(f"  FFmpeg  : {'hazır' if FFMPEG else 'BULUNAMADI'}")

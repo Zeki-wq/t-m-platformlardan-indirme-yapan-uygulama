@@ -1,17 +1,17 @@
-﻿# Crow Download Manager
+﻿# Chester Download Manager
 
 **Windows masaüstü** ve **Android** için tam özellikli indirme yöneticisi: video ve müzik araması, yerleşik önizleme, segmentli dosya indirme, devam ettirme, Chrome eklentisi ve Android'de kendi Chromium tabanlı tarayıcısı. Linki yapıştır ya da arama yap; videoları **MP4**, müzikleri **MP3** (ve daha fazlası) olarak istediğin kalitede indir. Masaüstü sürümü tarayıcı sekmesi değil, kendi penceresinde açılan bir uygulamadır.
 
 İndirme motoru [yt-dlp](https://github.com/yt-dlp/yt-dlp), dönüştürme için FFmpeg, doğrudan dosyalar için segmentli HTTP motoru kullanır. Her şey kendi cihazında çalışır; hiçbir veri sunucuya gitmez.
 
-![Crow Download Manager ekran görüntüsü](docs/ekran-final.png)
+![Chester Download Manager ekran görüntüsü](docs/ekran-final.png)
 
 ## İndir
 
 | Platform | Dosya | Not |
 |---|---|---|
-| **Windows** | `CrowDownloadManager-Setup-1.3.0.exe` | Kurulum sihirbazı (yönetici gerekmez) |
-| **Android** | `Indirici-1.0.0.apk` | Eski mobil sürüm (APK adı değişmedi) |
+| **Windows** | `ChesterDownloadManager-Setup-<sürüm>.exe` | Kurulum sihirbazı (yönetici gerekmez) |
+| **Android** | `ChesterDownloadManager-<sürüm>.apk` | İmzalı release APK (GitHub Actions ile üretilir) |
 
 İndirme bağlantıları deponun **Releases** bölümünde: <https://github.com/Zeki-wq/t-m-platformlardan-indirme-yapan-uygulama/releases>
 
@@ -26,7 +26,8 @@
 - **Arama yaz** → sonuçlar kapak görseliyle listelenir, tek tıkla indirilir.
 - **Bağlantıdan indir:** ZIP, PDF, EXE, ISO gibi doğrudan dosyalar için segmentli HTTP motoru; 4–16 bağlantı, hız/kalan süre, `Range` desteği ve tek akışa otomatik düşme.
 - **Devam ettirme:** yarıda kalan dosya `.indirici.part` + `.indirici.json` ile korunur; aynı bağlantıyı tekrar başlatınca veya **Devam ettir**'e basınca kaldığı yerden sürer. ETag / Last-Modified değişmişse baştan indirir.
-- **Chrome eklentisi:** bağlantıya sağ tık → **Crow ile indir**; bağlantı yönetici panelinde hazır açılır.
+- **Chrome eklentisi:** bağlantıya sağ tık → **Chester ile indir**; bağlantı yönetici panelinde hazır açılır.
+- **Güncelleme kontrolü:** Masaüstünde kenar çubuğundaki güncelleme bildirimi veya **Ayarlar → Güncellemeyi kontrol et**; Android'de **Ayarlar → Uygulama güncellemesi** bölümü GitHub'daki son sürümü denetler.
 - **Video:** MP4, MKV, WEBM — kaynağın sunduğu tüm çözünürlükler (144p'den 4K/8K'ya).
 - **Ses:** MP3, M4A, OPUS, WAV, FLAC — 128 / 192 / 256 / 320 kbps veya "en iyi".
 - **Oynatma listesi:** liste linkinde "tüm listeyi indir" seçeneği.
@@ -78,7 +79,7 @@ Uygulamanın içindeki **Chrome Eklentisi** bölümü kurulum adımlarını gös
 2. Chrome'da `chrome://extensions` adresine git.
 3. Sağ üstteki **Geliştirici modu**'nu aç.
 4. **Paketlenmemiş öğe yükle** → `chrome-eklenti` klasörünü seç.
-5. Bir bağlantıya sağ tıkla → **Crow ile indir**. Bağlantı uygulamanın indirme yöneticisinde hazır açılır.
+5. Bir bağlantıya sağ tıkla → **Chester ile indir**. Bağlantı uygulamanın indirme yöneticisinde hazır açılır.
 
 Eklenti popup'ındaki **Ayarlar**'dan uygulama adresini değiştirebilirsin (varsayılan `http://127.0.0.1:8765`). Eklenti yalnızca yerel uygulamaya bağlanır; indirme kendiliğinden başlamaz, önce panelde onaylarsın.
 
@@ -90,8 +91,8 @@ derle.bat
 
 Bu betik sırayla:
 
-1. `dist\CrowDownloadManager\CrowDownloadManager.exe` üretir (PyInstaller, birkaç dakika).
-2. Inno Setup kuruluysa `kurulum\CrowDownloadManager-Setup-1.3.0.exe` dosyasını oluşturur.
+1. `dist\ChesterDownloadManager\ChesterDownloadManager.exe` üretir (PyInstaller, birkaç dakika).
+2. Inno Setup kuruluysa `kurulum\ChesterDownloadManager-Setup-1.5.0.exe` dosyasını oluşturur.
 
 Sadece Inno Setup ile kurulum dosyası üretmek için:
 
@@ -99,13 +100,13 @@ Sadece Inno Setup ile kurulum dosyası üretmek için:
 "%LOCALAPPDATA%\Programs\Inno Setup 6\ISCC.exe" kurulum.iss
 ```
 
-Kurulum **kullanıcı bazlıdır** (yönetici izni istemez), `%LOCALAPPDATA%\Programs\Crow Download Manager` klasörüne kurulur. İndirilen dosyalar `%USERPROFILE%\Downloads\Crow Download Manager` klasörüne gider.
+Kurulum **kullanıcı bazlıdır** (yönetici izni istemez), `%LOCALAPPDATA%\Programs\Chester Download Manager` klasörüne kurulur. İndirilen dosyalar `%USERPROFILE%\Downloads\Chester Download Manager` klasörüne gider.
 
 ## Android — APK derleme
 
 Android uygulaması ayrı bir native projedir. Kaynak `android-app/` klasöründe; depoda ayrıca eski sürümün hazır APK'sı `apk/` altında durur.
 
-Yeni mobil sürüm **Crow Download Manager** adını taşır ve şu bölümleri içerir:
+Yeni mobil sürüm **Chester Download Manager** adını taşır ve şu bölümleri içerir:
 
 | Bölüm | İşlev |
 |---|---|
@@ -113,7 +114,7 @@ Yeni mobil sürüm **Crow Download Manager** adını taşır ve şu bölümleri 
 | **Video** | Link yapıştır, MP4/MP3 ve kalite seç, indir; kuyruk ve iptal |
 | **Tarayıcı** | Chromium/WebView tabanlı sekmeli tarayıcı, medya algılama, indirme yakalama, çerez aktarma |
 | **İndirilenler** | `Download/Crow` klasöründeki dosyaları listele, aç, klasörü aç |
-| **Ayarlar** | yt-dlp güncelleme, depolama, ana sayfa, çerez kullanımı, varsayılan kalite |
+| **Ayarlar** | Uygulama güncelleme kontrolü, yt-dlp güncelleme, depolama, ana sayfa, çerez kullanımı, varsayılan kalite |
 
 Chrome eklentisi mobil sürümde **yoktur**; tarayıcı uygulamanın içindedir. Paket kimliği `com.zeki.indirici` korunur, böylece eski APK'nın üzerine güncelleme olarak kurulabilir.
 
@@ -163,7 +164,7 @@ Telefona kurmak için APK'yı aç → “Bilinmeyen kaynaklara izin ver” → K
 desktop.py          Masaüstü giriş noktası (pywebview penceresi)
 app.py              Sunucu + medya indirme akışı (Flask + yt-dlp)
 downloader.py       Segmentli HTTP indirme motoru (.part + resume)
-chrome-eklenti/     Chrome MV3 eklentisi (sağ tık → Crow ile indir)
+chrome-eklenti/     Chrome MV3 eklentisi (sağ tık → Chester ile indir)
 static/
   index.html        Arayüz (ana sayfa + bölüm panelleri)
   style.css         Stiller

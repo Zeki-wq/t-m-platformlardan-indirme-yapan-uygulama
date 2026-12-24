@@ -135,7 +135,7 @@ chrome.runtime.onInstalled.addListener(() => {
   chrome.contextMenus.removeAll(() => {
     chrome.contextMenus.create({
       id: MENU_ID,
-      title: "Crow ile indir",
+      title: "Chester ile indir",
       contexts: ["link", "video", "audio", "image"],
     });
   });

@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "CrowDownloadManager"
+rootProject.name = "ChesterDownloadManager"
 include ':app'

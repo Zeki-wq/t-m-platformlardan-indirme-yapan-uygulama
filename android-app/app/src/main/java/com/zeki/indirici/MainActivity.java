@@ -21,7 +21,7 @@ import com.google.android.material.bottomnavigation.BottomNavigationView;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/** Crow Download Manager mobil kabuğu: ana sayfa, video, tarayıcı, indirilenler, ayarlar. */
+/** Chester Download Manager mobil kabuğu: ana sayfa, video, tarayıcı, indirilenler, ayarlar. */
 public class MainActivity extends AppCompatActivity {
 
     public static final int SECTION_HOME = 0;
@@ -85,6 +85,41 @@ public class MainActivity extends AppCompatActivity {
             home.onEngineReady(error);
             settings.onEngineReady(error);
         });
+
+        checkAppUpdateOnStart();
+    }
+
+    private void checkAppUpdateOnStart() {
+        UpdateChecker.Result cached = UpdateChecker.cachedResult();
+        if (cached != null) {
+            maybeNotifyUpdate(cached);
+            return;
+        }
+        final Context appContext = getApplicationContext();
+        new Thread(() -> {
+            final UpdateChecker.Result result = UpdateChecker.check(appContext, false);
+            runOnUiThread(() -> {
+                if (isFinishing() || isDestroyed()) {
+                    return;
+                }
+                maybeNotifyUpdate(result);
+            });
+        }, "chester-update").start();
+    }
+
+    private void maybeNotifyUpdate(UpdateChecker.Result result) {
+        if (result == null || !result.hasUpdate || TextUtils.isEmpty(result.latest)) {
+            return;
+        }
+        android.content.SharedPreferences prefs =
+                getSharedPreferences("crow", Context.MODE_PRIVATE);
+        if (result.latest.equals(prefs.getString("notified_update_version", ""))) {
+            return;
+        }
+        prefs.edit().putString("notified_update_version", result.latest).apply();
+        Toast.makeText(this,
+                "Yeni sürüm mevcut: v" + result.latest + " · Ayarlar'dan güncelleyebilirsin.",
+                Toast.LENGTH_LONG).show();
     }
 
     public void showSection(int index) {

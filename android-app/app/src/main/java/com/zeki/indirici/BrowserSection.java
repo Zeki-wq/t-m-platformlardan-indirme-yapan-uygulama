@@ -1074,7 +1074,7 @@ public final class BrowserSection {
                 request.addRequestHeader("Cookie", cookie);
             }
             request.setTitle(fileName);
-            request.setDescription("Crow Download Manager");
+            request.setDescription("Chester Download Manager");
             request.setNotificationVisibility(
                     DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
             request.setDestinationInExternalPublicDir(

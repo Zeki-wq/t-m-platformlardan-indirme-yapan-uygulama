@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Crow Download Manager",
-  "version": "0.4.0",
-  "description": "Tarayıcı indirmelerini ve sayfadaki video akışlarını (HLS, DASH, MP4) Crow Download Manager'a gönderir.",
+  "name": "Chester Download Manager",
+  "version": "0.5.0",
+  "description": "Tarayıcı indirmelerini ve sayfadaki video akışlarını (HLS, DASH, MP4) Chester Download Manager'a gönderir.",
   "permissions": ["contextMenus", "cookies", "downloads", "storage", "tabs", "webRequest"],
   "host_permissions": ["http://127.0.0.1/*", "http://localhost/*", "<all_urls>"],
   "background": {
@@ -23,7 +23,7 @@
     "128": "icons/icon128.png"
   },
   "action": {
-    "default_title": "Crow Download Manager",
+    "default_title": "Chester Download Manager",
     "default_popup": "popup.html",
     "default_icon": {
       "16": "icons/icon16.png",

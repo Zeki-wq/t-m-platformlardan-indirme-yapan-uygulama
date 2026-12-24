@@ -46,10 +46,10 @@ jobs:
         id: apk
         run: |
           VER=$(grep -oP 'versionName\s+"\K[^"]+' android-app/app/build.gradle | head -n1)
-          VER=${VER:-1.4.0}
+          VER=${VER:-1.5.0}
           SRC=$(find android-app/app/build/outputs/apk/release -name "*.apk" | head -n1)
           test -f "$SRC"
-          OUT="CrowDownloadManager-${VER}.apk"
+          OUT="ChesterDownloadManager-${VER}.apk"
           cp "$SRC" "$OUT"
           ls -lh "$OUT"
           echo "version=$VER" >> "$GITHUB_OUTPUT"
@@ -58,7 +58,7 @@ jobs:
       - name: APK artifact yukle
         uses: actions/upload-artifact@v4
         with:
-          name: CrowDownloadManager-APK-${{ steps.apk.outputs.version }}
+          name: ChesterDownloadManager-APK-${{ steps.apk.outputs.version }}
           path: ${{ steps.apk.outputs.filename }}
           if-no-files-found: error
           retention-days: 30
@@ -68,11 +68,11 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: android-v${{ steps.apk.outputs.version }}
-          name: Crow Download Manager Android v${{ steps.apk.outputs.version }}
+          name: Chester Download Manager Android v${{ steps.apk.outputs.version }}
           body: |
-            Crow Download Manager Android **v${{ steps.apk.outputs.version }}** (imzalı release APK).
+            Chester Download Manager Android **v${{ steps.apk.outputs.version }}** (imzalı release APK).
 
-            - Tek APK içinde **Crow Download Manager** + **Crow Tarayıcı** kısayolu birlikte gelir.
+            - Tek APK içinde **Chester Download Manager** + **Chester Tarayıcı** kısayolu birlikte gelir.
             - Tarayıcı içinde arama, sekmeler, hızlı erişim, yer imleri, uzun basma indirme menüsü, dosya indirme onayı ve canlı video akışı yakalama (`HLS`, `DASH`, `MP4`, `SES`).
           files: ${{ steps.apk.outputs.filename }}
           make_latest: false

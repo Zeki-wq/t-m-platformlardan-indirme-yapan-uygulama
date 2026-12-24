@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Crow Download Manager</title>
-<meta name="description" content="Crow Download Manager">
+<title>Chester Download Manager</title>
+<meta name="description" content="Chester Download Manager">
 <script>
   try {
     var savedTheme = localStorage.getItem("crow-theme") || localStorage.getItem("indirici-theme");
@@ -23,16 +23,16 @@
   <!-- ------------------------------ SOL SIDEBAR ------------------------------ -->
   <aside class="sidebar" aria-label="Kenar çubuğu">
     <div class="sidebar-brand">
-      <button type="button" class="brand" data-view="manager" aria-label="Crow Download Manager">
+      <button type="button" class="brand" data-view="manager" aria-label="Chester Download Manager">
         <span class="logo" aria-hidden="true">
           <img src="/static/crow.png" alt="" width="30" height="30">
         </span>
         <span class="brand-text">
-          <span class="brand-name">Crow</span>
+          <span class="brand-name">Chester</span>
           <span class="brand-sub">Download Manager</span>
         </span>
       </button>
-      <span class="version-badge" id="versionBadge">v1.4.0</span>
+      <span class="version-badge" id="versionBadge">v1.5.0</span>
     </div>
 
     <div class="sidebar-group">
@@ -160,6 +160,11 @@
       </div>
 
       <div id="queueDoneBadge" class="queue-done-badge" hidden></div>
+
+      <button type="button" class="update-banner" id="updateBanner" hidden title="Uygulama güncellemesi mevcut">
+        <span class="update-dot" aria-hidden="true"></span>
+        <span id="updateBannerText">Yeni sürüm var</span>
+      </button>
 
       <div class="status-pill" id="statusPill" title="Sistem durumu" role="status" aria-live="polite">
         <span class="dot" aria-hidden="true"></span>
@@ -386,7 +391,7 @@
     <section class="view" data-view-panel="extension" aria-labelledby="extensionTitle" hidden>
       <header class="view-head">
         <h1 id="extensionTitle">Chrome eklentisi</h1>
-        <p class="sub">Tarayıcı indirmelerini ve sayfadaki videoları doğrudan Crow'a gönderir.</p>
+        <p class="sub">Tarayıcı indirmelerini ve sayfadaki videoları doğrudan Chester'a gönderir.</p>
       </header>
 
       <div class="extension-grid">
@@ -403,7 +408,7 @@
             <li><span>2</span><div><b>chrome://extensions adresine git</b><p>Chrome'da yeni sekmede bu adresi aç.</p></div></li>
             <li><span>3</span><div><b>Geliştirici modunu aç</b><p>Sağ üstteki “Geliştirici modu” anahtarını etkinleştir.</p></div></li>
             <li><span>4</span><div><b>Paketlenmemiş öğe yükle</b><p>“Paketlenmemiş öğe yükle”ye bas, açılan klasörü seç.</p></div></li>
-            <li><span>5</span><div><b>Otomatik yakalama &amp; sağ tık</b><p>İndirme başlattığında Crow otomatik devralır; ayrıca herhangi bir bağlantıya sağ tıklayıp <b>Crow ile indir</b> diyebilirsin.</p></div></li>
+            <li><span>5</span><div><b>Otomatik yakalama &amp; sağ tık</b><p>İndirme başlattığında Chester otomatik devralır; ayrıca herhangi bir bağlantıya sağ tıklayıp <b>Chester ile indir</b> diyebilirsin.</p></div></li>
           </ol>
 
           <div class="ext-actions">
@@ -420,7 +425,7 @@
           <section class="panel">
             <h2>Özellikler</h2>
             <ul class="checks">
-              <li>Tarayıcıda başlayan indirmeleri Crow açıkken devralır.</li>
+              <li>Tarayıcıda başlayan indirmeleri Chester açıkken devralır.</li>
               <li>Bağlantı, video, ses ve görsellere sağ tık menüsü ekler.</li>
               <li>Sayfadaki video akışlarını (HLS, DASH, MP4) algılar.</li>
               <li>İndirme başlamadan önce dosya adı, boyut ve bağlantı sayısı seçilebilir.</li>
@@ -437,7 +442,7 @@
     </section>
 
     <footer class="foot" role="contentinfo">
-      <span class="muted">Crow Download Manager</span>
+      <span class="muted">Chester Download Manager</span>
       <button type="button" class="linkbtn" id="updateBtn">Video motorunu güncelle</button>
     </footer>
   </main>

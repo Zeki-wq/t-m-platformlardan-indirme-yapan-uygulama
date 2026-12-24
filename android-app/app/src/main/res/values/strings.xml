@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Crow Download Manager</string>
-    <string name="browser_app_name">Crow Tarayıcı</string>
+    <string name="app_name">Chester Download Manager</string>
+    <string name="browser_app_name">Chester Tarayıcı</string>
     <string name="tagline">Video, müzik ve dosya indirici</string>
     <string name="url_hint">Linki yapıştır (Instagram, YouTube, TikTok…)</string>
     <string name="mode_video">Video (MP4)</string>
@@ -18,8 +18,8 @@
     <string name="url_required">Geçerli bir link gir</string>
 
     <!-- Ana sayfa -->
-    <string name="home_kicker">CROW DOWNLOAD MANAGER</string>
-    <string name="home_title_1">Crow</string>
+    <string name="home_kicker">CHESTER DOWNLOAD MANAGER</string>
+    <string name="home_title_1">Chester</string>
     <string name="home_title_2">İndirme Yöneticisi</string>
     <string name="home_sub">Video, müzik ve dosyaları indir. Dahili tarayıcıdaki video akışlarını doğrudan kuyruğa ekle.</string>
     <string name="home_video">Video ara &amp; indir</string>
@@ -31,7 +31,7 @@
     <string name="home_open_section">Bölümü aç</string>
     <string name="home_open_browser">Tarayıcıyı aç</string>
     <string name="home_open_downloads">İndirilenleri gör</string>
-    <string name="home_footer">Crow Download Manager</string>
+    <string name="home_footer">Chester Download Manager</string>
     <string name="home_stat_downloads">indirilen</string>
     <string name="home_stat_browser">tarayıcı</string>
     <string name="home_stat_engine">motor</string>
@@ -79,7 +79,7 @@
     <string name="browser_bookmarks_empty">Henüz kayıtlı yer imi yok.</string>
     <string name="browser_scan_none">Yeni medya bulunamadı.</string>
     <string name="browser_ctx_new_tab">Yeni sekmede aç</string>
-    <string name="browser_ctx_download_file">Crow ile indir (dosya)</string>
+    <string name="browser_ctx_download_file">Chester ile indir (dosya)</string>
     <string name="browser_ctx_download_video">Video / MP3 olarak indir</string>
     <string name="browser_ctx_copy_link">Bağlantıyı kopyala</string>
     <string name="browser_link_copied">Bağlantı kopyalandı.</string>
@@ -94,7 +94,7 @@
     <string name="browser_open_downloads">İndirilenleri aç</string>
     <string name="browser_fab_download">Videoyu indir</string>
     <string name="browser_fab_count">İndir (%1$d)</string>
-    <string name="browser_choose_page_option">Sayfayı Crow ile indir (önerilen)</string>
+    <string name="browser_choose_page_option">Sayfayı Chester ile indir (önerilen)</string>
 
     <!-- İndirilenler -->
     <string name="downloads_title">İndirilenler</string>
@@ -132,9 +132,17 @@
     <string name="settings_default_audio">Varsayılan olarak MP3 indir</string>
     <string name="settings_default_quality">Varsayılan kalite</string>
     <string name="settings_saved">Ayarlar kaydedildi.</string>
+    <string name="settings_app_update">Uygulama güncellemesi</string>
+    <string name="settings_app_update_desc">GitHub üzerindeki son Chester Download Manager sürümünü kontrol et.</string>
+    <string name="settings_app_update_idle">Son sürümü kontrol etmek için düğmeye bas.</string>
+    <string name="settings_app_update_checking">Kontrol ediliyor…</string>
+    <string name="settings_app_update_check">Güncellemeyi kontrol et</string>
+    <string name="settings_app_update_available">Yeni sürüm mevcut: %1$s</string>
+    <string name="settings_app_update_current">Uygulaman güncel (%1$s).</string>
+    <string name="settings_app_update_open">Sürümü aç / indir</string>
     <string name="settings_about">Hakkında</string>
     <string name="settings_about_desc">Video, müzik ve dosya indirme yöneticisi.</string>
-    <string name="settings_about_version">Sürüm 1.4.0</string>
+    <string name="settings_about_version">Sürüm %1$s</string>
 
     <!-- Alt menü -->
     <string name="action_home">Ana sayfa</string>

@@ -68,7 +68,7 @@ async function openUrlInCrow(item) {
   }
   if (status) {
     status.className = "status warn";
-    status.textContent = "Uygulama kapalı. Önce Crow Download Manager'ı başlat.";
+    status.textContent = "Uygulama kapalı. Önce Chester Download Manager'ı başlat.";
   }
 }
 
@@ -124,12 +124,12 @@ async function checkApp() {
     const data = await response.json();
     status.className = "status ok";
     status.textContent = data.ffmpeg
-      ? `Bağlı · v${data.version || "1.4.0"}`
+      ? `Bağlı · v${data.version || "1.5.0"}`
       : "Bağlı · FFmpeg bulunamadı";
     return true;
   } catch {
     status.className = "status warn";
-    status.textContent = "Uygulama şu an kapalı. Önce Crow Download Manager'ı başlat.";
+    status.textContent = "Uygulama şu an kapalı. Önce Chester Download Manager'ı başlat.";
     return false;
   }
 }
@@ -165,7 +165,7 @@ async function send() {
     button.textContent = "İndirme yöneticisinde aç";
     const status = $("#status");
     status.className = "status warn";
-    status.textContent = "Uygulama kapalı. Önce Crow Download Manager'ı başlat.";
+    status.textContent = "Uygulama kapalı. Önce Chester Download Manager'ı başlat.";
   }
 }
 
@@ -186,7 +186,7 @@ async function openApp() {
   }
   if (status) {
     status.className = "status warn";
-    status.textContent = "Uygulama kapalı. Önce Crow Download Manager'ı başlat.";
+    status.textContent = "Uygulama kapalı. Önce Chester Download Manager'ı başlat.";
   }
 }
 

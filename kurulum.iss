@@ -1,11 +1,11 @@
-; Crow Download Manager — Inno Setup kurulum betiği
+; Chester Download Manager — Inno Setup kurulum betiği
 ; Derlemek için: ISCC.exe kurulum.iss  (veya derle.bat)
 
-#define MyAppName "Crow Download Manager"
-#define MyAppVersion "1.4.0"
+#define MyAppName "Chester Download Manager"
+#define MyAppVersion "1.5.0"
 #define MyAppPublisher "Zeki"
 #define MyAppURL "https://github.com/Zeki-wq/t-m-platformlardan-indirme-yapan-uygulama"
-#define MyAppExeName "CrowDownloadManager.exe"
+#define MyAppExeName "ChesterDownloadManager.exe"
 
 [Setup]
 AppId={{A7C4E2F1-3B9D-4C6A-9E21-5D8B7F0C3A64}
@@ -16,16 +16,16 @@ AppPublisher={#MyAppPublisher}
 AppPublisherURL={#MyAppURL}
 AppSupportURL={#MyAppURL}
 AppUpdatesURL={#MyAppURL}
-VersionInfoVersion=1.4.0.0
+VersionInfoVersion=1.5.0.0
 VersionInfoDescription={#MyAppName} Kurulum
 VersionInfoProductName={#MyAppName}
 VersionInfoCompany={#MyAppPublisher}
-DefaultDirName={autopf}\Crow Download Manager
+DefaultDirName={autopf}\Chester Download Manager
 DefaultGroupName={#MyAppName}
 DisableProgramGroupPage=yes
 DisableWelcomePage=no
 OutputDir=kurulum
-OutputBaseFilename=CrowDownloadManager-Setup-{#MyAppVersion}
+OutputBaseFilename=ChesterDownloadManager-Setup-{#MyAppVersion}
 SetupIconFile=assets\crow.ico
 UninstallDisplayIcon={app}\{#MyAppExeName}
 UninstallDisplayName={#MyAppName}
@@ -53,18 +53,18 @@ Name: "autostart"; Description: "Windows başladığında arka planda (sistem te
 Type: filesandordirs; Name: "{app}\_internal"
 
 [Files]
-Source: "dist\CrowDownloadManager\CrowDownloadManager.exe"; DestDir: "{app}"; Flags: ignoreversion
-Source: "dist\CrowDownloadManager\_internal\*"; DestDir: "{app}\_internal"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "dist\ChesterDownloadManager\ChesterDownloadManager.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "dist\ChesterDownloadManager\_internal\*"; DestDir: "{app}\_internal"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Registry]
-Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: string; ValueName: "CrowDownloadManager"; ValueData: """{app}\{#MyAppExeName}"" --tray"; Flags: uninsdeletevalue; Tasks: autostart
+Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: string; ValueName: "ChesterDownloadManager"; ValueData: """{app}\{#MyAppExeName}"" --tray"; Flags: uninsdeletevalue; Tasks: autostart
 
 [Icons]
 Name: "{autoprograms}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; WorkingDir: "{app}"
 Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; WorkingDir: "{app}"; Tasks: desktopicon
 
 [Run]
-Filename: "{app}\{#MyAppExeName}"; Description: "Crow Download Manager'ı başlat"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\{#MyAppExeName}"; Description: "Chester Download Manager'ı başlat"; Flags: nowait postinstall skipifsilent
 
 [UninstallDelete]
 Type: files; Name: "{app}\crow-hata.log"
@@ -73,7 +73,7 @@ Type: files; Name: "{app}\gecmis.json"
 Type: dirifempty; Name: "{app}"
 
 [Code]
-procedure StopRunningCrow;
+procedure StopRunningChester;
 var
   ResultCode: Integer;
 begin
@@ -83,13 +83,13 @@ end;
 
 function PrepareToInstall(var NeedsRestart: Boolean): String;
 begin
-  StopRunningCrow;
+  StopRunningChester;
   Result := '';
 end;
 
 function InitializeUninstall(): Boolean;
 begin
-  StopRunningCrow;
+  StopRunningChester;
   Result := True;
 end;
 

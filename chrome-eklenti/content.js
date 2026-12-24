@@ -1,4 +1,4 @@
-/* Crow Download Manager - video oynatıcı indirme düğmesi */
+/* Chester Download Manager - video oynatıcı indirme düğmesi */
 (() => {
   "use strict";
   if (window.__crowOverlayInit) return;
@@ -27,7 +27,7 @@
         }
         button:hover { background:#2563eb;border-color:#60a5fa;transform:translateY(-1px); }
       </style>
-      <button type="button" title="Crow Download Manager ile indir"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg><span>Crow ile indir</span></button>
+      <button type="button" title="Chester Download Manager ile indir"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg><span>Chester ile indir</span></button>
     `;
     btn = shadow.querySelector("button");
     const labelEl = btn.querySelector("span");
@@ -43,9 +43,9 @@
         : "";
       labelEl.textContent = "Gönderiliyor…";
       chrome.runtime.sendMessage({ type: "downloadActiveMedia", srcUrl: src }, (res) => {
-        labelEl.textContent = res && res.ok ? "Gönderildi" : "Crow kapalı";
+        labelEl.textContent = res && res.ok ? "Gönderildi" : "Chester kapalı";
         setTimeout(() => {
-          if (labelEl) labelEl.textContent = "Crow ile indir";
+          if (labelEl) labelEl.textContent = "Chester ile indir";
         }, 1800);
       });
     });
