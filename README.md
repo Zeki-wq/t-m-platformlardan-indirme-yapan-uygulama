@@ -92,7 +92,7 @@ derle.bat
 Bu betik sırayla:
 
 1. `dist\ChesterDownloadManager\ChesterDownloadManager.exe` üretir (PyInstaller, birkaç dakika).
-2. Inno Setup kuruluysa `kurulum\ChesterDownloadManager-Setup-1.5.0.exe` dosyasını oluşturur.
+2. Inno Setup kuruluysa `kurulum\ChesterDownloadManager-Setup-1.5.1.exe` dosyasını oluşturur.
 
 Sadece Inno Setup ile kurulum dosyası üretmek için:
 

@@ -46,7 +46,7 @@ jobs:
         id: apk
         run: |
           VER=$(grep -oP 'versionName\s+"\K[^"]+' android-app/app/build.gradle | head -n1)
-          VER=${VER:-1.5.0}
+          VER=${VER:-1.5.1}
           SRC=$(find android-app/app/build/outputs/apk/release -name "*.apk" | head -n1)
           test -f "$SRC"
           OUT="ChesterDownloadManager-${VER}.apk"

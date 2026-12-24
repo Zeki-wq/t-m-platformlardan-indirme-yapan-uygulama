@@ -2,7 +2,7 @@
 ; Derlemek için: ISCC.exe kurulum.iss  (veya derle.bat)
 
 #define MyAppName "Chester Download Manager"
-#define MyAppVersion "1.5.0"
+#define MyAppVersion "1.5.1"
 #define MyAppPublisher "Zeki"
 #define MyAppURL "https://github.com/Zeki-wq/t-m-platformlardan-indirme-yapan-uygulama"
 #define MyAppExeName "ChesterDownloadManager.exe"
@@ -16,7 +16,7 @@ AppPublisher={#MyAppPublisher}
 AppPublisherURL={#MyAppURL}
 AppSupportURL={#MyAppURL}
 AppUpdatesURL={#MyAppURL}
-VersionInfoVersion=1.5.0.0
+VersionInfoVersion=1.5.1.0
 VersionInfoDescription={#MyAppName} Kurulum
 VersionInfoProductName={#MyAppName}
 VersionInfoCompany={#MyAppPublisher}

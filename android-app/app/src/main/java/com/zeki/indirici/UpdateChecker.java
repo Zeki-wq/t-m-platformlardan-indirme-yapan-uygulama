@@ -78,7 +78,7 @@ public final class UpdateChecker {
         } catch (Exception ignored) {
             // yoksay
         }
-        return "1.5.0";
+        return "1.5.1";
     }
 
     public static Result check(Context context, boolean force) {
@@ -243,7 +243,7 @@ public final class UpdateChecker {
             connection.setConnectTimeout(7000);
             connection.setReadTimeout(8000);
             connection.setRequestMethod("GET");
-            connection.setRequestProperty("User-Agent", "ChesterDownloadManager-Android/1.5.0");
+            connection.setRequestProperty("User-Agent", "ChesterDownloadManager-Android/1.5.1");
             connection.setRequestProperty("Accept", "application/vnd.github+json");
             int code = connection.getResponseCode();
             InputStream stream = (code >= 200 && code < 300)

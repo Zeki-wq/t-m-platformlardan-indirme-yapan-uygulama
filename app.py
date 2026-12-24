@@ -41,7 +41,7 @@ from yt_dlp.utils import DownloadCancelled
 
 import downloader
 
-APP_VERSION = "1.5.0"
+APP_VERSION = "1.5.1"
 GITHUB_REPO = "Zeki-wq/t-m-platformlardan-indirme-yapan-uygulama"
 GITHUB_URL = f"https://github.com/{GITHUB_REPO}"
 UPDATE_CACHE_TTL = 600
