@@ -129,7 +129,8 @@ public final class UpdateChecker {
             throw new Exception(lastError != null ? lastError : "GitHub'a ulaşılamadı");
         }
 
-        Map<String, Candidate> candidates = new TreeMap<>();
+        Map<String, Candidate> allCandidates = new TreeMap<>();
+        Map<String, Candidate> androidCandidates = new TreeMap<>();
 
         if (releases != null) {
             for (int i = 0; i < releases.length(); i++) {
@@ -143,26 +144,27 @@ public final class UpdateChecker {
                 if (version == null) {
                     continue;
                 }
-                String url = release.optString("html_url", "");
-                if (url.isEmpty()) {
-                    JSONArray assets = release.optJSONArray("assets");
-                    if (assets != null) {
-                        for (int a = 0; a < assets.length(); a++) {
-                            JSONObject asset = assets.optJSONObject(a);
-                            if (asset == null) {
-                                continue;
-                            }
-                            String assetUrl = asset.optString("browser_download_url", "");
-                            if (!assetUrl.isEmpty() && assetUrl.toLowerCase().endsWith(".apk")) {
-                                url = assetUrl;
-                                break;
-                            }
+                String htmlUrl = release.optString("html_url", "");
+                String apkUrl = "";
+                JSONArray assets = release.optJSONArray("assets");
+                if (assets != null) {
+                    for (int a = 0; a < assets.length(); a++) {
+                        JSONObject asset = assets.optJSONObject(a);
+                        if (asset == null) {
+                            continue;
+                        }
+                        String assetUrl = asset.optString("browser_download_url", "");
+                        if (!assetUrl.isEmpty() && assetUrl.toLowerCase().endsWith(".apk")) {
+                            apkUrl = assetUrl;
+                            break;
                         }
                     }
                 }
-                if (url.isEmpty()) {
-                    url = REPO_URL + "/releases";
-                }
+                boolean isAndroid = !apkUrl.isEmpty()
+                        || tag.toLowerCase(java.util.Locale.ROOT).startsWith("android-");
+                String url = !apkUrl.isEmpty()
+                        ? apkUrl
+                        : (!htmlUrl.isEmpty() ? htmlUrl : REPO_URL + "/releases");
                 Candidate candidate = new Candidate();
                 candidate.version = version;
                 candidate.tag = tag;
@@ -171,7 +173,10 @@ public final class UpdateChecker {
                 if (candidate.notes.length() > 1500) {
                     candidate.notes = candidate.notes.substring(0, 1500);
                 }
-                candidates.put(versionKey(version), candidate);
+                allCandidates.put(versionKey(version), candidate);
+                if (isAndroid) {
+                    androidCandidates.put(versionKey(version), candidate);
+                }
             }
         }
 
@@ -187,7 +192,11 @@ public final class UpdateChecker {
                     continue;
                 }
                 String key = versionKey(version);
-                if (candidates.containsKey(key)) {
+                boolean isAndroid = name.toLowerCase(java.util.Locale.ROOT).startsWith("android-");
+                if (!isAndroid && allCandidates.containsKey(key)) {
+                    continue;
+                }
+                if (isAndroid && androidCandidates.containsKey(key)) {
                     continue;
                 }
                 Candidate candidate = new Candidate();
@@ -195,14 +204,22 @@ public final class UpdateChecker {
                 candidate.tag = name;
                 candidate.url = REPO_URL + "/releases";
                 candidate.notes = "";
-                candidates.put(key, candidate);
+                if (!allCandidates.containsKey(key)) {
+                    allCandidates.put(key, candidate);
+                }
+                if (isAndroid) {
+                    androidCandidates.put(key, candidate);
+                }
             }
         }
 
-        if (candidates.isEmpty()) {
+        if (allCandidates.isEmpty()) {
             throw new Exception("Sürüm bilgisi bulunamadı");
         }
 
+        // Mobil uygulama öncelikle Android (APK içeren) sürümlerini karşılaştırır.
+        Map<String, Candidate> candidates = !androidCandidates.isEmpty()
+                ? androidCandidates : allCandidates;
         String key = ((TreeMap<String, Candidate>) candidates).lastKey();
         Candidate best = candidates.get(key);
         int[] currentVersion = parseVersion(currentText);
